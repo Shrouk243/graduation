@@ -20,23 +20,30 @@ const statusColors: Record<StatusKey, { color: string; bg: string; label: string
 };
 
 export function HistoryPage() {
-  const { colors } = useApp();
+  const { colors, t } = useApp();
 
   const grouped = readings.reduce<Record<string, VitalReading[]>>((acc, r) => {
     (acc[r.date] = acc[r.date] || []).push(r);
     return acc;
   }, {});
 
+  const filterOptions = [
+    t("history_days7"),
+    t("history_days30"),
+    t("history_months3"),
+    t("history_all"),
+  ];
+
   return (
     <div style={{ padding: "24px", maxWidth: 1200, margin: "0 auto" }}>
 
       <div style={{ marginBottom: 24 }}>
-        <h1 style={{ fontSize: 28, fontWeight: 800, color: colors.textPrimary, margin: "0 0 4px", letterSpacing: "-0.03em" }}>Health History</h1>
-        <p style={{ fontSize: 14, color: colors.textMuted, margin: 0, fontWeight: 500 }}>All your recorded readings</p>
+        <h1 style={{ fontSize: 28, fontWeight: 800, color: colors.textPrimary, margin: "0 0 4px", letterSpacing: "-0.03em" }}>{t("history_title")}</h1>
+        <p style={{ fontSize: 14, color: colors.textMuted, margin: 0, fontWeight: 500 }}>{t("history_subtitle")}</p>
       </div>
 
       <div style={{ display: "flex", gap: 8, marginBottom: 24, flexWrap: "wrap" }}>
-        {["7 Days", "30 Days", "3 Months", "All"].map((t, i) => (
+        {filterOptions.map((label, i) => (
           <div key={i} style={{
             padding: "8px 18px",
             borderRadius: 20,
@@ -49,7 +56,7 @@ export function HistoryPage() {
             boxShadow: i !== 0 ? "0 1px 4px rgba(15,31,61,0.04)" : "none",
             transition: "background 0.3s",
           }}>
-            {t}
+            {label}
           </div>
         ))}
       </div>
@@ -61,10 +68,10 @@ export function HistoryPage() {
         marginBottom: 24,
       }}>
         {[
-          { label: "Avg BP", value: "130/83", color: "#F59E0B", bg: "#FEF3C7" },
-          { label: "Avg HR", value: "76 bpm", color: "#EF4444", bg: "#FEE2E2" },
-          { label: "Avg SpO₂", value: "97.4%", color: "#0DC9B1", bg: "#E6FAF8" },
-          { label: "Avg Glucose", value: "101 mg/dL", color: "#3B82F6", bg: "#DBEAFE" },
+          { labelKey: "history_avgBP" as const, value: "130/83", color: "#F59E0B", bg: "#FEF3C7" },
+          { labelKey: "history_avgHR" as const, value: "76 bpm", color: "#EF4444", bg: "#FEE2E2" },
+          { labelKey: "history_avgSpO2" as const, value: "97.4%", color: "#0DC9B1", bg: "#E6FAF8" },
+          { labelKey: "history_avgGlucose" as const, value: "101 mg/dL", color: "#3B82F6", bg: "#DBEAFE" },
         ].map((stat, i) => (
           <div key={i} style={{
             background: colors.cardBg,
@@ -76,7 +83,7 @@ export function HistoryPage() {
             transition: "background 0.3s",
           }}>
             <p style={{ fontSize: 20, fontWeight: 800, color: stat.color, margin: "0 0 4px" }}>{stat.value}</p>
-            <p style={{ fontSize: 12, color: colors.textMuted, margin: 0, fontWeight: 500 }}>{stat.label}</p>
+            <p style={{ fontSize: 12, color: colors.textMuted, margin: 0, fontWeight: 500 }}>{t(stat.labelKey)}</p>
           </div>
         ))}
       </div>
@@ -90,15 +97,15 @@ export function HistoryPage() {
         transition: "background 0.3s",
       }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <h2 style={{ fontSize: 16, fontWeight: 700, color: colors.textPrimary, margin: 0 }}>Blood Pressure Trend</h2>
+          <h2 style={{ fontSize: 16, fontWeight: 700, color: colors.textPrimary, margin: 0 }}>{t("history_bpTrend")}</h2>
           <div style={{ display: "flex", gap: 14 }}>
             {[
-              { label: "Systolic", color: "#1A6BCC" },
-              { label: "Diastolic", color: "#0DC9B1" },
+              { labelKey: "history_systolic" as const, color: "#1A6BCC" },
+              { labelKey: "history_diastolic" as const, color: "#0DC9B1" },
             ].map((l, i) => (
               <div key={i} style={{ display: "flex", gap: 5, alignItems: "center" }}>
                 <div style={{ width: 12, height: 3, borderRadius: 2, background: l.color }} />
-                <span style={{ fontSize: 12, color: colors.textMuted, fontWeight: 500 }}>{l.label}</span>
+                <span style={{ fontSize: 12, color: colors.textMuted, fontWeight: 500 }}>{t(l.labelKey)}</span>
               </div>
             ))}
           </div>
@@ -116,7 +123,7 @@ export function HistoryPage() {
         </div>
       </div>
 
-      <h2 style={{ fontSize: 15, fontWeight: 700, color: colors.textMuted, margin: "0 0 14px", letterSpacing: "0.04em", textTransform: "uppercase" }}>Readings Log</h2>
+      <h2 style={{ fontSize: 15, fontWeight: 700, color: colors.textMuted, margin: "0 0 14px", letterSpacing: "0.04em", textTransform: "uppercase" }}>{t("history_readingsLog")}</h2>
 
       {Object.entries(grouped).map(([date, dayReadings]) => (
         <div key={date} style={{ marginBottom: 20 }}>

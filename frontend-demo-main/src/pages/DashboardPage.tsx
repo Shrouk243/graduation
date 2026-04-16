@@ -115,72 +115,72 @@ function ThemeToggleIcon() {
   );
 }
 
-const vitalCards: Omit<VitalCardProps, "colors">[] = [
-  {
-    label: "Heart Rate",
-    value: "72",
-    unit: "bpm",
-    trend: "vs. 74 yesterday",
-    trendDir: "down",
-    status: "Normal",
-    statusColor: "#16A34A",
-    statusBg: "#DCFCE7",
-    accentColor: "#EF4444",
-    spark: [{ x: 0, y: 28 }, { x: 20, y: 22 }, { x: 40, y: 30 }, { x: 60, y: 18 }, { x: 80, y: 26 }, { x: 100, y: 16 }, { x: 120, y: 20 }],
-    linkTo: "/vitals/heart-rate",
-  },
-  {
-    label: "SpO₂",
-    value: "98",
-    unit: "%",
-    trend: "stable all day",
-    trendDir: "flat",
-    status: "Excellent",
-    statusColor: "#0DC9B1",
-    statusBg: "#E6FAF8",
-    accentColor: "#0DC9B1",
-    spark: [{ x: 0, y: 22 }, { x: 20, y: 20 }, { x: 40, y: 18 }, { x: 60, y: 22 }, { x: 80, y: 16 }, { x: 100, y: 18 }, { x: 120, y: 16 }],
-    linkTo: "/vitals/oxygen",
-  },
-  {
-    label: "Blood Pressure",
-    value: "128/82",
-    unit: "mmHg",
-    trend: "slightly elevated",
-    trendDir: "up",
-    status: "Watch",
-    statusColor: "#B45309",
-    statusBg: "#FEF3C7",
-    accentColor: "#F59E0B",
-    spark: [{ x: 0, y: 26 }, { x: 20, y: 28 }, { x: 40, y: 22 }, { x: 60, y: 30 }, { x: 80, y: 18 }, { x: 100, y: 28 }, { x: 120, y: 24 }],
-    linkTo: "/vitals/bp",
-  },
-  {
-    label: "Blood Glucose",
-    value: "96",
-    unit: "mg/dL",
-    trend: "within target",
-    trendDir: "flat",
-    status: "Normal",
-    statusColor: "#16A34A",
-    statusBg: "#DCFCE7",
-    accentColor: "#3B82F6",
-    spark: [{ x: 0, y: 28 }, { x: 20, y: 24 }, { x: 40, y: 26 }, { x: 60, y: 20 }, { x: 80, y: 24 }, { x: 100, y: 22 }, { x: 120, y: 24 }],
-    linkTo: "/vitals/glucose",
-  },
-];
-
 export function DashboardPage() {
-  const { colors } = useApp();
+  const { colors, t } = useApp();
+
+  const vitalCards: VitalCardData[] = [
+    {
+      label: t("vital_hr"),
+      value: "72",
+      unit: "bpm",
+      trend: "vs. 74 yesterday",
+      trendDir: "down",
+      status: t("common_normal" as const),
+      statusColor: "#16A34A",
+      statusBg: "#DCFCE7",
+      accentColor: "#EF4444",
+      spark: [{ x: 0, y: 28 }, { x: 20, y: 22 }, { x: 40, y: 30 }, { x: 60, y: 18 }, { x: 80, y: 26 }, { x: 100, y: 16 }, { x: 120, y: 20 }],
+      linkTo: "/vitals/heart-rate",
+    },
+    {
+      label: t("vital_oxygen"),
+      value: "98",
+      unit: "%",
+      trend: "stable all day",
+      trendDir: "flat",
+      status: t("common_excellent" as const),
+      statusColor: "#0DC9B1",
+      statusBg: "#E6FAF8",
+      accentColor: "#0DC9B1",
+      spark: [{ x: 0, y: 22 }, { x: 20, y: 20 }, { x: 40, y: 18 }, { x: 60, y: 22 }, { x: 80, y: 16 }, { x: 100, y: 18 }, { x: 120, y: 16 }],
+      linkTo: "/vitals/oxygen",
+    },
+    {
+      label: t("vital_bp"),
+      value: "128/82",
+      unit: "mmHg",
+      trend: "slightly elevated",
+      trendDir: "up",
+      status: "Watch",
+      statusColor: "#B45309",
+      statusBg: "#FEF3C7",
+      accentColor: "#F59E0B",
+      spark: [{ x: 0, y: 26 }, { x: 20, y: 28 }, { x: 40, y: 22 }, { x: 60, y: 30 }, { x: 80, y: 18 }, { x: 100, y: 28 }, { x: 120, y: 24 }],
+      linkTo: "/vitals/bp",
+    },
+    {
+      label: t("vital_glucose"),
+      value: "96",
+      unit: "mg/dL",
+      trend: "within target",
+      trendDir: "flat",
+      status: t("common_normal" as const),
+      statusColor: "#16A34A",
+      statusBg: "#DCFCE7",
+      accentColor: "#3B82F6",
+      spark: [{ x: 0, y: 28 }, { x: 20, y: 24 }, { x: 40, y: 26 }, { x: 60, y: 20 }, { x: 80, y: 24 }, { x: 100, y: 22 }, { x: 120, y: 24 }],
+      linkTo: "/vitals/glucose",
+    },
+  ];
 
   return (
     <div style={{ padding: "24px", maxWidth: 1200, margin: "0 auto" }}>
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 24 }}>
         <div>
-          <p style={{ margin: 0, fontSize: 13, color: colors.textMuted, fontWeight: 500 }}>Sunday, April 13</p>
+          <p style={{ margin: 0, fontSize: 13, color: colors.textMuted, fontWeight: 500 }}>{t("dash_date")}</p>
           <h1 style={{ margin: "4px 0 0", fontSize: 28, fontWeight: 800, color: colors.textPrimary, letterSpacing: "-0.03em" }}>
-            Morning, Ahmad
+            {t("dash_greeting")}
           </h1>
         </div>
         <div style={{ display: "flex", gap: 10 }}>
@@ -220,9 +220,9 @@ export function DashboardPage() {
           <div style={{ flex: 1, position: "relative", zIndex: 1 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#22C55E" }} />
-              <span style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" }}>Overall Status</span>
+              <span style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase" }}>{t("dash_overallStatus")}</span>
             </div>
-            <p style={{ color: "white", fontSize: 18, fontWeight: 800, margin: "0 0 8px", letterSpacing: "-0.02em" }}>Health looks good today</p>
+            <p style={{ color: "white", fontSize: 18, fontWeight: 800, margin: "0 0 8px", letterSpacing: "-0.02em" }}>{t("dash_healthLooksGood")}</p>
             <svg width="160" height="24" viewBox="0 0 160 24" fill="none">
               <path d="M0 12 H40 L48 3 L54 21 L60 6 L66 18 L72 12 H110 L118 3 L124 21 L130 6 L136 18 L142 12 H160"
                 stroke="#0DC9B1" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -230,7 +230,7 @@ export function DashboardPage() {
           </div>
           <div style={{ textAlign: "right", position: "relative", zIndex: 1, flexShrink: 0 }}>
             <div style={{ fontSize: 40, fontWeight: 900, color: "white", letterSpacing: "-0.04em", lineHeight: 1 }}>78</div>
-            <div style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", fontWeight: 500 }}>health score</div>
+            <div style={{ fontSize: 11, color: "rgba(255,255,255,0.5)", fontWeight: 500 }}>{t("dash_healthScore")}</div>
             <div style={{ width: 56, height: 4, borderRadius: 2, background: "rgba(255,255,255,0.15)", marginTop: 6, overflow: "hidden", marginLeft: "auto" }}>
               <div style={{ width: "78%", height: "100%", background: "#0DC9B1", borderRadius: 2 }} />
             </div>
@@ -264,22 +264,22 @@ export function DashboardPage() {
           </div>
           <div style={{ flex: 1 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4 }}>
-              <span style={{ fontSize: 14, fontWeight: 700, color: colors.textPrimary }}>AI Insight</span>
+              <span style={{ fontSize: 14, fontWeight: 700, color: colors.textPrimary }}>{t("dash_aiInsight")}</span>
               <span style={{ fontSize: 11, color: colors.textMuted, fontWeight: 500 }}>just now</span>
             </div>
             <p style={{ fontSize: 14, color: colors.textSecondary, margin: "0 0 10px", lineHeight: 1.55 }}>
-              BP trending up this week. Try reducing sodium and taking a short walk after meals.
+              {t("dash_aiInsightBody")}
             </p>
             <Link to="/ai-analysis" style={{ fontSize: 13, color: colors.accentBlue, fontWeight: 700, textDecoration: "none" }}>
-              View full analysis →
+              {t("dash_viewFullAnalysis")}
             </Link>
           </div>
         </div>
       </div>
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-        <h2 style={{ fontSize: 17, fontWeight: 700, color: colors.textPrimary, margin: 0, letterSpacing: "-0.01em" }}>Vital Signs</h2>
-        <span style={{ fontSize: 12, color: colors.textMuted, fontWeight: 500 }}>Updated 2m ago</span>
+        <h2 style={{ fontSize: 17, fontWeight: 700, color: colors.textPrimary, margin: 0, letterSpacing: "-0.01em" }}>{t("dash_vitalSigns")}</h2>
+        <span style={{ fontSize: 12, color: colors.textMuted, fontWeight: 500 }}>{t("dash_updatedAgo")}</span>
       </div>
 
       <div style={{
@@ -293,13 +293,13 @@ export function DashboardPage() {
         ))}
       </div>
 
-      <h2 style={{ fontSize: 17, fontWeight: 700, color: colors.textPrimary, margin: "0 0 14px", letterSpacing: "-0.01em" }}>Quick Actions</h2>
+      <h2 style={{ fontSize: 17, fontWeight: 700, color: colors.textPrimary, margin: "0 0 14px", letterSpacing: "-0.01em" }}>{t("dash_quickActions")}</h2>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
         {[
-          { label: "Log Reading", color: "#1A6BCC", bg: "#EBF3FF", path: "/vitals/bp" },
-          { label: "View History", color: "#0DC9B1", bg: "#E6FAF8", path: "/history" },
-          { label: "Ask AI", color: "#8B5CF6", bg: "#EDE9FE", path: "/ai-analysis" },
-          { label: "View Alerts", color: "#EF4444", bg: "#FEE2E2", path: "/alerts" },
+          { labelKey: "dash_logReading" as const, color: "#1A6BCC", bg: "#EBF3FF", path: "/vitals/bp" },
+          { labelKey: "dash_viewHistory" as const, color: "#0DC9B1", bg: "#E6FAF8", path: "/history" },
+          { labelKey: "dash_askAI" as const, color: "#8B5CF6", bg: "#EDE9FE", path: "/ai-analysis" },
+          { labelKey: "dash_viewAlerts" as const, color: "#EF4444", bg: "#FEE2E2", path: "/alerts" },
         ].map((a, i) => (
           <Link key={i} to={a.path} style={{
             flex: "1 1 140px",
@@ -317,7 +317,7 @@ export function DashboardPage() {
             onMouseEnter={e => (e.currentTarget.style.transform = "translateY(-1px)")}
             onMouseLeave={e => (e.currentTarget.style.transform = "translateY(0)")}
           >
-            {a.label}
+            {t(a.labelKey)}
           </Link>
         ))}
       </div>

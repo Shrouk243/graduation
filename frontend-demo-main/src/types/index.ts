@@ -1,5 +1,8 @@
+import type { TranslationKey } from "../lib/translations";
+
 export type Language = "EN" | "AR";
 export type ThemeMode = "light" | "dark";
+export type { TranslationKey };
 
 export interface ThemeColors {
   pageBg: string;
@@ -29,6 +32,7 @@ export interface AppContextValue {
   isRTL: boolean;
   isLoading: boolean;
   setIsLoading: (loading: boolean) => void;
+  t: (key: TranslationKey) => string;
 }
 
 export interface VitalReading {
@@ -99,13 +103,13 @@ export interface UserProfile {
 
 export interface NavItem {
   id: string;
-  label: string;
+  labelKey: TranslationKey;
   path: string;
   icon: React.ReactNode;
 }
 
 export interface VitalItem {
-  label: string;
+  labelKey: TranslationKey;
   path: string;
   color: string;
 }

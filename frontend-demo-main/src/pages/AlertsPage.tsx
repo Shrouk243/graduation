@@ -98,9 +98,7 @@ function AlertCard({ alert }: { alert: AlertItem }) {
             <span style={{ fontSize: 11, fontWeight: 800, color: s.tagText, letterSpacing: "0.03em" }}>{s.tagLabel}</span>
           </div>
         </div>
-
         <p style={{ fontSize: 14, color: colors.textSecondary, margin: "0 0 10px", lineHeight: 1.55 }}>{alert.body}</p>
-
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <span style={{ fontSize: 12, color: colors.textMuted, fontWeight: 500 }}>{alert.meta} · {alert.time}</span>
           {alert.action && (
@@ -113,12 +111,19 @@ function AlertCard({ alert }: { alert: AlertItem }) {
 }
 
 export function AlertsPage() {
-  const { colors } = useApp();
-  const [filter, setFilter] = useState<string>("All");
+  const { colors, t } = useApp();
+  const [filter, setFilter] = useState<string>("all");
 
-  const filtered = filter === "All"
+  const filterOptions = [
+    { key: "all", label: t("alerts_all") },
+    { key: "critical", label: t("alerts_critical") },
+    { key: "elevated", label: t("alerts_elevated") },
+    { key: "info", label: t("alerts_info") },
+  ];
+
+  const filtered = filter === "all"
     ? allAlerts
-    : allAlerts.filter(a => a.severity.charAt(0).toUpperCase() + a.severity.slice(1) === filter || (filter === "Info" && a.severity === "info"));
+    : allAlerts.filter(a => a.severity === filter);
 
   const todayAlerts = filtered.slice(0, 4);
   const yesterdayAlerts = filtered.slice(4);
@@ -128,9 +133,9 @@ export function AlertsPage() {
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
         <div>
-          <h1 style={{ fontSize: 28, fontWeight: 800, color: colors.textPrimary, margin: "0 0 4px", letterSpacing: "-0.03em" }}>Alerts</h1>
+          <h1 style={{ fontSize: 28, fontWeight: 800, color: colors.textPrimary, margin: "0 0 4px", letterSpacing: "-0.03em" }}>{t("alerts_title")}</h1>
           <p style={{ fontSize: 14, color: colors.textMuted, margin: 0, fontWeight: 500 }}>
-            <span style={{ color: "#EF4444", fontWeight: 700 }}>2 unread</span> · updated now
+            <span style={{ color: "#EF4444", fontWeight: 700 }}>{t("alerts_unread")}</span> · {t("alerts_updatedNow")}
           </p>
         </div>
         <button style={{
@@ -144,47 +149,47 @@ export function AlertsPage() {
           padding: "8px 14px",
           fontFamily: "inherit",
         }}>
-          Mark all read
+          {t("alerts_markRead")}
         </button>
       </div>
 
       <div style={{ display: "flex", gap: 8, marginBottom: 24, flexWrap: "wrap" }}>
-        {["All", "Critical", "Elevated", "Info"].map((t) => (
-          <button key={t} onClick={() => setFilter(t)} style={{
+        {filterOptions.map((opt) => (
+          <button key={opt.key} onClick={() => setFilter(opt.key)} style={{
             padding: "8px 18px",
             borderRadius: 24,
-            background: filter === t ? "#0F2A5C" : colors.cardBg,
-            border: `1.5px solid ${filter === t ? "#0F2A5C" : colors.border}`,
+            background: filter === opt.key ? "#0F2A5C" : colors.cardBg,
+            border: `1.5px solid ${filter === opt.key ? "#0F2A5C" : colors.border}`,
             fontSize: 13,
             fontWeight: 700,
-            color: filter === t ? "white" : colors.textSecondary,
+            color: filter === opt.key ? "white" : colors.textSecondary,
             cursor: "pointer",
-            boxShadow: filter !== t ? "0 1px 3px rgba(15,31,61,0.04)" : "none",
+            boxShadow: filter !== opt.key ? "0 1px 3px rgba(15,31,61,0.04)" : "none",
             fontFamily: "inherit",
             transition: "background 0.15s, border-color 0.15s",
           }}>
-            {t}
+            {opt.label}
           </button>
         ))}
       </div>
 
       {todayAlerts.length > 0 && (
         <>
-          <p style={{ fontSize: 12, fontWeight: 700, color: colors.textMuted, margin: "0 0 12px", letterSpacing: "0.08em", textTransform: "uppercase" }}>TODAY</p>
+          <p style={{ fontSize: 12, fontWeight: 700, color: colors.textMuted, margin: "0 0 12px", letterSpacing: "0.08em", textTransform: "uppercase" }}>{t("alerts_today")}</p>
           {todayAlerts.map((a, i) => <AlertCard key={i} alert={a} />)}
         </>
       )}
 
       {yesterdayAlerts.length > 0 && (
         <>
-          <p style={{ fontSize: 12, fontWeight: 700, color: colors.textMuted, margin: "20px 0 12px", letterSpacing: "0.08em", textTransform: "uppercase" }}>YESTERDAY</p>
+          <p style={{ fontSize: 12, fontWeight: 700, color: colors.textMuted, margin: "20px 0 12px", letterSpacing: "0.08em", textTransform: "uppercase" }}>{t("alerts_yesterday")}</p>
           {yesterdayAlerts.map((a, i) => <AlertCard key={i} alert={a} />)}
         </>
       )}
 
       {filtered.length === 0 && (
         <div style={{ textAlign: "center", padding: "60px 0", color: colors.textMuted }}>
-          <p style={{ fontSize: 16, fontWeight: 500 }}>No alerts in this category.</p>
+          <p style={{ fontSize: 16, fontWeight: 500 }}>{t("alerts_noAlerts")}</p>
         </div>
       )}
     </div>

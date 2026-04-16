@@ -6,7 +6,7 @@ import type { NavItem, VitalItem } from "../../types";
 const navItems: NavItem[] = [
   {
     id: "dashboard",
-    label: "Dashboard",
+    labelKey: "nav_dashboard",
     path: "/dashboard",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -17,7 +17,7 @@ const navItems: NavItem[] = [
   },
   {
     id: "history",
-    label: "Health History",
+    labelKey: "nav_history",
     path: "/history",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -28,7 +28,7 @@ const navItems: NavItem[] = [
   },
   {
     id: "ai",
-    label: "AI Analysis",
+    labelKey: "nav_ai",
     path: "/ai-analysis",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -38,7 +38,7 @@ const navItems: NavItem[] = [
   },
   {
     id: "alerts",
-    label: "Alerts",
+    labelKey: "nav_alerts",
     path: "/alerts",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -49,7 +49,7 @@ const navItems: NavItem[] = [
   },
   {
     id: "profile",
-    label: "Profile",
+    labelKey: "nav_profile",
     path: "/profile",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -61,10 +61,10 @@ const navItems: NavItem[] = [
 ];
 
 const vitalItems: VitalItem[] = [
-  { label: "Blood Pressure", path: "/vitals/bp", color: "#F59E0B" },
-  { label: "Heart Rate", path: "/vitals/heart-rate", color: "#EF4444" },
-  { label: "Blood Oxygen", path: "/vitals/oxygen", color: "#0DC9B1" },
-  { label: "Blood Glucose", path: "/vitals/glucose", color: "#3B82F6" },
+  { labelKey: "vital_bp", path: "/vitals/bp", color: "#F59E0B" },
+  { labelKey: "vital_hr", path: "/vitals/heart-rate", color: "#EF4444" },
+  { labelKey: "vital_oxygen", path: "/vitals/oxygen", color: "#0DC9B1" },
+  { labelKey: "vital_glucose", path: "/vitals/glucose", color: "#3B82F6" },
 ];
 
 function ThemeToggleButton() {
@@ -105,9 +105,72 @@ function ThemeToggleButton() {
   );
 }
 
+function LangToggleButton({ compact = false }: { compact?: boolean }) {
+  const { language, setLanguage, colors } = useApp();
+  const isAR = language === "AR";
+
+  const handleToggle = () => setLanguage(isAR ? "EN" : "AR");
+
+  if (compact) {
+    return (
+      <button
+        onClick={handleToggle}
+        aria-label={isAR ? "Switch to English" : "التبديل إلى العربية"}
+        style={{
+          width: 36,
+          height: 36,
+          borderRadius: 10,
+          border: `1px solid ${colors.border}`,
+          background: colors.cardBg,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          cursor: "pointer",
+          flexShrink: 0,
+          transition: "background 0.2s, border-color 0.2s",
+        }}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke={colors.accentBlue} strokeWidth="1.6" />
+          <path d="M12 3C12 3 9 7.5 9 12C9 16.5 12 21 12 21" stroke={colors.accentBlue} strokeWidth="1.6" />
+          <path d="M12 3C12 3 15 7.5 15 12C15 16.5 12 21 12 21" stroke={colors.accentBlue} strokeWidth="1.6" />
+          <path d="M3 12H21" stroke={colors.accentBlue} strokeWidth="1.6" />
+        </svg>
+      </button>
+    );
+  }
+
+  return (
+    <div style={{ display: "flex", gap: 6, padding: "8px 12px" }}>
+      {(["EN", "AR"] as const).map((lang) => (
+        <button
+          key={lang}
+          onClick={() => setLanguage(lang)}
+          style={{
+            flex: 1,
+            padding: "7px 0",
+            borderRadius: 8,
+            border: `1.5px solid ${language === lang ? colors.accentBlue : colors.border}`,
+            background: language === lang ? colors.navActiveBg : "transparent",
+            color: language === lang ? colors.accentBlue : colors.textMuted,
+            fontSize: 12,
+            fontWeight: 700,
+            cursor: "pointer",
+            fontFamily: "inherit",
+            letterSpacing: "0.03em",
+            transition: "all 0.15s ease",
+          }}
+        >
+          {lang}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
-  const { colors, isRTL } = useApp();
+  const { colors, isRTL, t } = useApp();
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
 
   const activeId = navItems.find(
@@ -199,7 +262,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         <nav style={{ padding: "12px 10px", flex: 1 }}>
-          <p style={{ fontSize: 10, fontWeight: 700, color: colors.textMuted, margin: "0 0 8px 10px", letterSpacing: "0.08em", textTransform: "uppercase" }}>Main</p>
+          <p style={{ fontSize: 10, fontWeight: 700, color: colors.textMuted, margin: "0 0 8px 10px", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+            {t("nav_main")}
+          </p>
           {navItems.map((item) => {
             const isActive = item.id === activeId;
             return (
@@ -223,12 +288,14 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 }}
               >
                 {item.icon}
-                {item.label}
+                {t(item.labelKey)}
               </Link>
             );
           })}
 
-          <p style={{ fontSize: 10, fontWeight: 700, color: colors.textMuted, margin: "16px 0 8px 10px", letterSpacing: "0.08em", textTransform: "uppercase" }}>Vitals</p>
+          <p style={{ fontSize: 10, fontWeight: 700, color: colors.textMuted, margin: "16px 0 8px 10px", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+            {t("nav_vitals")}
+          </p>
           {vitalItems.map((vital) => {
             const isActive = location.pathname === vital.path;
             return (
@@ -251,19 +318,19 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 }}
               >
                 <div style={{ width: 8, height: 8, borderRadius: "50%", background: vital.color, flexShrink: 0 }} />
-                {vital.label}
+                {t(vital.labelKey)}
               </Link>
             );
           })}
         </nav>
 
-        <div style={{ padding: "12px 10px", borderTop: `1px solid ${colors.divider}` }}>
+        <div style={{ borderTop: `1px solid ${colors.divider}` }}>
+          <LangToggleButton compact={false} />
           <Link to="/login" style={{
             display: "flex",
             alignItems: "center",
             gap: 10,
-            padding: "9px 12px",
-            borderRadius: 10,
+            padding: "9px 20px 14px",
             textDecoration: "none",
             color: "#EF4444",
             fontWeight: 600,
@@ -272,7 +339,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
               <path d="M10.5 3H13C13.55 3 14 3.45 14 4V14C14 14.55 13.55 15 13 15H10.5M7 12L4 9L7 6M4 9H12" stroke="#EF4444" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            Sign Out
+            {t("nav_signOut")}
           </Link>
         </div>
       </aside>
@@ -306,6 +373,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             </div>
             <span style={{ fontSize: 15, fontWeight: 800, color: colors.textPrimary }}>HealthSync</span>
           </div>
+          <LangToggleButton compact={true} />
           <ThemeToggleButton />
         </header>
 
@@ -345,7 +413,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 }}
               >
                 {item.icon}
-                <span style={{ fontSize: 10, fontWeight: isActive ? 700 : 500 }}>{item.label}</span>
+                <span style={{ fontSize: 10, fontWeight: isActive ? 700 : 500 }}>{t(item.labelKey)}</span>
               </Link>
             );
           })}

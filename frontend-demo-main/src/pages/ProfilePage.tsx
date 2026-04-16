@@ -39,44 +39,14 @@ function Row({ icon, label, value, onClick, children }: RowProps) {
   );
 }
 
-const langLabels: Record<Language, { profileTitle: string; editProfile: string; personalDetails: string; appSettings: string; notifications: string; language: string; privacy: string; signOut: string; dob: string; doctor: string; diagnosedConditions: string; }> = {
-  EN: {
-    profileTitle: "My Profile",
-    editProfile: "Edit Profile",
-    personalDetails: "Personal Details",
-    appSettings: "App Settings",
-    notifications: "Notifications",
-    language: "Language",
-    privacy: "Privacy & Data",
-    signOut: "Sign Out",
-    dob: "Date of Birth",
-    doctor: "Primary Doctor",
-    diagnosedConditions: "Diagnosed Conditions",
-  },
-  AR: {
-    profileTitle: "ملفي الشخصي",
-    editProfile: "تعديل الملف",
-    personalDetails: "البيانات الشخصية",
-    appSettings: "إعدادات التطبيق",
-    notifications: "الإشعارات",
-    language: "اللغة",
-    privacy: "الخصوصية والبيانات",
-    signOut: "تسجيل الخروج",
-    dob: "تاريخ الميلاد",
-    doctor: "الطبيب الأول",
-    diagnosedConditions: "الأمراض المشخصة",
-  },
-};
-
 export function ProfilePage() {
-  const { colors, language, setLanguage } = useApp();
-  const t = langLabels[language];
+  const { colors, language, setLanguage, t } = useApp();
 
   return (
     <div style={{ padding: "24px", maxWidth: 900, margin: "0 auto" }}>
 
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-        <h1 style={{ fontSize: 28, fontWeight: 800, color: colors.textPrimary, margin: 0, letterSpacing: "-0.03em" }}>{t.profileTitle}</h1>
+        <h1 style={{ fontSize: 28, fontWeight: 800, color: colors.textPrimary, margin: 0, letterSpacing: "-0.03em" }}>{t("profile_title")}</h1>
         <button style={{
           padding: "10px 20px",
           borderRadius: 12,
@@ -90,7 +60,7 @@ export function ProfilePage() {
           fontFamily: "inherit",
           transition: "background 0.2s",
         }}>
-          {t.editProfile}
+          {t("profile_edit")}
         </button>
       </div>
 
@@ -144,21 +114,21 @@ export function ProfilePage() {
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: 12, marginBottom: 24 }}>
         {[
-          { label: "Health Score", value: "78", color: "#22C55E", suffix: "/100" },
-          { label: "Days Active", value: "142", color: "#1A6BCC", suffix: "" },
-          { label: "Alerts This Month", value: "11", color: "#F59E0B", suffix: "" },
+          { labelKey: "profile_healthScore" as const, value: "78", color: "#22C55E", suffix: "/100" },
+          { labelKey: "profile_daysActive" as const, value: "142", color: "#1A6BCC", suffix: "" },
+          { labelKey: "profile_alertsMonth" as const, value: "11", color: "#F59E0B", suffix: "" },
         ].map((s, i) => (
           <div key={i} style={{ background: colors.cardBg, borderRadius: 14, padding: "16px", textAlign: "center", boxShadow: "0 1px 4px rgba(15,31,61,0.05)", transition: "background 0.3s" }}>
             <p style={{ fontSize: 28, fontWeight: 900, color: s.color, margin: "0 0 4px", letterSpacing: "-0.03em" }}>
               {s.value}<span style={{ fontSize: 14, fontWeight: 600 }}>{s.suffix}</span>
             </p>
-            <p style={{ fontSize: 12, color: colors.textMuted, margin: 0, fontWeight: 600 }}>{s.label}</p>
+            <p style={{ fontSize: 12, color: colors.textMuted, margin: 0, fontWeight: 600 }}>{t(s.labelKey)}</p>
           </div>
         ))}
       </div>
 
       <div style={{ background: colors.cardBg, borderRadius: 18, padding: "18px", marginBottom: 16, boxShadow: "0 1px 4px rgba(15,31,61,0.05)", transition: "background 0.3s" }}>
-        <p style={{ fontSize: 12, fontWeight: 700, color: colors.textMuted, margin: "0 0 12px", letterSpacing: "0.08em", textTransform: "uppercase" }}>{t.diagnosedConditions}</p>
+        <p style={{ fontSize: 12, fontWeight: 700, color: colors.textMuted, margin: "0 0 12px", letterSpacing: "0.08em", textTransform: "uppercase" }}>{t("profile_conditions")}</p>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           {[
             { label: "Hypertension Stage 1", color: "#F59E0B", bg: "#FEF3C7" },
@@ -172,29 +142,29 @@ export function ProfilePage() {
       </div>
 
       <div style={{ background: colors.cardBg, borderRadius: 18, padding: "4px 18px", marginBottom: 14, boxShadow: "0 1px 4px rgba(15,31,61,0.05)", transition: "background 0.3s" }}>
-        <p style={{ fontSize: 12, fontWeight: 700, color: colors.textMuted, margin: "14px 0 0", letterSpacing: "0.08em", textTransform: "uppercase" }}>{t.personalDetails}</p>
+        <p style={{ fontSize: 12, fontWeight: 700, color: colors.textMuted, margin: "14px 0 0", letterSpacing: "0.08em", textTransform: "uppercase" }}>{t("profile_personalDetails")}</p>
         <div style={{ borderBottom: `1px solid ${colors.divider}` }}>
           <Row
             icon={<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="12" rx="2" stroke="#1A6BCC" strokeWidth="1.4" /><path d="M5.5 2V5M12.5 2V5M2 7.5H16" stroke="#1A6BCC" strokeWidth="1.4" strokeLinecap="round" /></svg>}
-            label={t.dob}
+            label={t("profile_dob")}
             value="April 15, 1958"
           />
         </div>
         <Row
           icon={<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6" r="3" stroke="#1A6BCC" strokeWidth="1.4" /><path d="M3 15C3 12.24 5.69 10 9 10C12.31 10 15 12.24 15 15" stroke="#1A6BCC" strokeWidth="1.4" strokeLinecap="round" /></svg>}
-          label={t.doctor}
+          label={t("profile_doctor")}
           value="Dr. Layla Hassan"
         />
       </div>
 
       <div style={{ background: colors.cardBg, borderRadius: 18, padding: "4px 18px", marginBottom: 14, boxShadow: "0 1px 4px rgba(15,31,61,0.05)", transition: "background 0.3s" }}>
-        <p style={{ fontSize: 12, fontWeight: 700, color: colors.textMuted, margin: "14px 0 0", letterSpacing: "0.08em", textTransform: "uppercase" }}>{t.appSettings}</p>
+        <p style={{ fontSize: 12, fontWeight: 700, color: colors.textMuted, margin: "14px 0 0", letterSpacing: "0.08em", textTransform: "uppercase" }}>{t("profile_appSettings")}</p>
 
         <div style={{ borderBottom: `1px solid ${colors.divider}` }}>
           <Row
             icon={<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2C6.79 2 5 3.79 5 6V11L3.5 13H14.5L13 11V6C13 3.79 11.21 2 9 2Z" stroke="#1A6BCC" strokeWidth="1.4" /><path d="M7.5 14C7.5 14.83 8.17 15.5 9 15.5C9.83 15.5 10.5 14.83 10.5 14" stroke="#1A6BCC" strokeWidth="1.4" /></svg>}
-            label={t.notifications}
-            value="Enabled"
+            label={t("profile_notifications")}
+            value={t("profile_enabled")}
           />
         </div>
 
@@ -209,7 +179,7 @@ export function ProfilePage() {
               </svg>
             </div>
             <div style={{ flex: 1 }}>
-              <p style={{ fontSize: 15, fontWeight: 600, color: colors.textPrimary, margin: "0 0 6px" }}>{t.language}</p>
+              <p style={{ fontSize: 15, fontWeight: 600, color: colors.textPrimary, margin: "0 0 6px" }}>{t("profile_language")}</p>
               <div style={{ display: "flex", gap: 6 }}>
                 {(["EN", "AR"] as Language[]).map((lang) => (
                   <button
@@ -238,7 +208,7 @@ export function ProfilePage() {
 
         <Row
           icon={<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3.5" y="8" width="11" height="8" rx="1.5" stroke="#1A6BCC" strokeWidth="1.4" /><path d="M5.5 8V5.5C5.5 3.57 7.07 2 9 2C10.93 2 12.5 3.57 12.5 5.5V8" stroke="#1A6BCC" strokeWidth="1.4" strokeLinecap="round" /><circle cx="9" cy="12.5" r="1.2" fill="#1A6BCC" /></svg>}
-          label={t.privacy}
+          label={t("profile_privacy")}
         />
       </div>
 
@@ -262,7 +232,7 @@ export function ProfilePage() {
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
           <path d="M10.5 3H13C13.55 3 14 3.45 14 4V14C14 14.55 13.55 15 13 15H10.5M7 12L4 9L7 6M4 9H12" stroke="#EF4444" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        {t.signOut}
+        {t("profile_signOut")}
       </Link>
     </div>
   );

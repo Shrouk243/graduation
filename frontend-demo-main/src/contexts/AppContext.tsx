@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import type { AppContextValue, Language, ThemeMode } from "../types";
+import type { AppContextValue, Language, ThemeMode, TranslationKey } from "../types";
 import { getColors } from "../lib/theme";
+import { translations } from "../lib/translations";
 
 const AppContext = createContext<AppContextValue | null>(null);
 
@@ -52,6 +53,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem("hs_language", JSON.stringify(lang));
   }, []);
 
+  const t = useCallback(
+    (key: TranslationKey): string => translations[language][key],
+    [language]
+  );
+
   const colors = getColors(theme);
 
   const value: AppContextValue = {
@@ -63,6 +69,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     isRTL,
     isLoading,
     setIsLoading,
+    t,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

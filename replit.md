@@ -22,6 +22,7 @@ frontend-demo-main/src/
 │   └── index.ts               # All TypeScript interfaces
 ├── lib/
 │   ├── theme.ts               # Light/dark color palettes
+│   ├── translations.ts        # Central EN/AR translation records + TranslationKey type
 │   └── api.ts                 # Axios client + typed endpoint functions
 ├── components/
 │   ├── layout/AppLayout.tsx   # Sidebar nav, RTL/LTR, mobile header
@@ -45,11 +46,18 @@ frontend-demo-main/src/
 
 ## Features Implemented
 
-### 1. AR/EN Language Toggle (RTL/LTR)
-- Toggle on ProfilePage; persisted in `localStorage` (`hs_language`)
-- Sets `<html dir>` and `<html lang>` attributes on change
-- Sidebar layout flips side (left ↔ right) based on direction
-- Arabic translations for profile labels
+### 1. Global Translation System
+- Central translation file: `lib/translations.ts` with flat EN + AR records
+- `TranslationKey` type (`keyof typeof EN`) enforces type-safe key access — typos cause compile errors
+- `t(key: TranslationKey)` function exposed via `useApp()` and memoized with `useCallback`
+- All 10 pages + AppLayout consume `t()` — no hardcoded English strings in JSX
+- Language toggle available in **two places**:
+  - **Mobile header**: compact globe-icon button (next to theme toggle)
+  - **Sidebar footer**: EN / AR pill toggle (above Sign Out)
+  - **Profile page**: inline EN / AR pill toggle within Settings section
+- Persisted in `localStorage` (`hs_language`)
+- Sets `<html dir>` (`rtl`/`ltr`) and `<html lang>` (`ar`/`en`) on every change
+- Sidebar layout flips side (left ↔ right) automatically in RTL mode
 
 ### 2. Dark/Light Theme Toggle
 - Sun/moon button in Dashboard header (replaced bell icon)

@@ -3,7 +3,7 @@ import { useApp } from "../contexts/AppContext";
 import type { AnalysisCard } from "../types";
 
 export function AIAnalysisPage() {
-  const { colors } = useApp();
+  const { colors, t } = useApp();
 
   const analysisCards: AnalysisCard[] = [
     {
@@ -69,8 +69,8 @@ export function AIAnalysisPage() {
         <div style={{ position: "absolute", bottom: -40, left: -20, width: 120, height: 120, borderRadius: "50%", background: "rgba(255,255,255,0.05)" }} />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", position: "relative", zIndex: 1, flexWrap: "wrap", gap: 16 }}>
           <div>
-            <h1 style={{ color: "white", fontSize: 26, fontWeight: 800, margin: "0 0 4px", letterSpacing: "-0.02em" }}>AI Health Analysis</h1>
-            <p style={{ color: "rgba(255,255,255,0.65)", fontSize: 14, margin: 0, fontWeight: 500 }}>Personalized · Updated today</p>
+            <h1 style={{ color: "white", fontSize: 26, fontWeight: 800, margin: "0 0 4px", letterSpacing: "-0.02em" }}>{t("ai_title")}</h1>
+            <p style={{ color: "rgba(255,255,255,0.65)", fontSize: 14, margin: 0, fontWeight: 500 }}>{t("ai_subtitle")}</p>
           </div>
           <div style={{
             width: 48,
@@ -117,13 +117,13 @@ export function AIAnalysisPage() {
             </div>
           </div>
           <div style={{ flex: 1, minWidth: 200 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 800, color: colors.textPrimary, margin: "0 0 8px" }}>Health Score: Good</h2>
+            <h2 style={{ fontSize: 20, fontWeight: 800, color: colors.textPrimary, margin: "0 0 8px" }}>{t("ai_scoreLabel")}</h2>
             <p style={{ fontSize: 14, color: colors.textSecondary, margin: "0 0 14px", lineHeight: 1.55 }}>
-              Your overall health is trending positively. Blood pressure needs attention.
+              {t("ai_scoreDesc")}
             </p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <div style={{ padding: "5px 12px", borderRadius: 8, background: "#FEF3C7", fontSize: 12, fontWeight: 700, color: "#B45309" }}>Needs Attention</div>
-              <div style={{ padding: "5px 12px", borderRadius: 8, background: "#DCFCE7", fontSize: 12, fontWeight: 700, color: "#16A34A" }}>Improving</div>
+              <div style={{ padding: "5px 12px", borderRadius: 8, background: "#FEF3C7", fontSize: 12, fontWeight: 700, color: "#B45309" }}>{t("ai_needsAttention")}</div>
+              <div style={{ padding: "5px 12px", borderRadius: 8, background: "#DCFCE7", fontSize: 12, fontWeight: 700, color: "#16A34A" }}>{t("ai_improving")}</div>
             </div>
           </div>
         </div>
@@ -136,15 +136,15 @@ export function AIAnalysisPage() {
           overflow: "hidden",
         }}>
           <div style={{ position: "absolute", top: -20, right: -20, width: 100, height: 100, borderRadius: "50%", background: "rgba(13,201,177,0.2)" }} />
-          <p style={{ color: "rgba(255,255,255,0.8)", fontSize: 12, fontWeight: 600, margin: "0 0 8px", letterSpacing: "0.05em", textTransform: "uppercase", position: "relative", zIndex: 1 }}>TODAY'S TOP RECOMMENDATION</p>
-          <p style={{ color: "white", fontSize: 16, fontWeight: 700, margin: "0 0 6px", position: "relative", zIndex: 1 }}>Monitor your blood pressure twice today</p>
+          <p style={{ color: "rgba(255,255,255,0.8)", fontSize: 12, fontWeight: 600, margin: "0 0 8px", letterSpacing: "0.05em", textTransform: "uppercase", position: "relative", zIndex: 1 }}>{t("ai_topRec")}</p>
+          <p style={{ color: "white", fontSize: 16, fontWeight: 700, margin: "0 0 6px", position: "relative", zIndex: 1 }}>{t("ai_recTitle")}</p>
           <p style={{ color: "rgba(255,255,255,0.7)", fontSize: 14, margin: 0, lineHeight: 1.55, position: "relative", zIndex: 1 }}>
-            Measure once in the morning after waking and once before bed for the most accurate picture.
+            {t("ai_recBody")}
           </p>
         </div>
       </div>
 
-      <h2 style={{ fontSize: 14, fontWeight: 700, color: colors.textMuted, margin: "0 0 14px", letterSpacing: "0.05em", textTransform: "uppercase" }}>Detailed Analysis</h2>
+      <h2 style={{ fontSize: 14, fontWeight: 700, color: colors.textMuted, margin: "0 0 14px", letterSpacing: "0.05em", textTransform: "uppercase" }}>{t("ai_detailedAnalysis")}</h2>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 14, marginBottom: 24 }}>
         {analysisCards.map((card, i) => (
@@ -187,7 +187,7 @@ export function AIAnalysisPage() {
       </div>
 
       <p style={{ fontSize: 13, color: colors.textMuted, lineHeight: 1.6, textAlign: "center", padding: "0 24px" }}>
-        HealthSync AI provides supportive insights, not medical diagnosis. Always consult your doctor.
+        {t("ai_disclaimer")}
       </p>
     </div>
   );
