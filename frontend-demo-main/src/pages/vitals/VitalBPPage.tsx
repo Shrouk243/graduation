@@ -1,7 +1,25 @@
 import { Link } from "react-router-dom";
+import { useApp } from "../../contexts/AppContext";
+
+interface BPReading {
+  time: string;
+  sys: number;
+  dia: number;
+}
+
+type StatusKey = "normal" | "elevated" | "critical";
+
+interface LogEntry {
+  time: string;
+  sys: number;
+  dia: number;
+  status: StatusKey;
+}
 
 export function VitalBPPage() {
-  const readings = [
+  const { colors } = useApp();
+
+  const readings: BPReading[] = [
     { time: "06:00", sys: 122, dia: 78 },
     { time: "08:00", sys: 128, dia: 82 },
     { time: "10:00", sys: 135, dia: 88 },
@@ -24,7 +42,7 @@ export function VitalBPPage() {
   const sysPath = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.sys}`).join(" ");
   const diaPath = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.dia}`).join(" ");
 
-  const log: { time: string; sys: number; dia: number; status: "normal" | "elevated" | "critical" }[] = [
+  const log: LogEntry[] = [
     { time: "06:00 AM", sys: 122, dia: 78, status: "normal" },
     { time: "08:30 AM", sys: 128, dia: 82, status: "normal" },
     { time: "10:00 AM", sys: 135, dia: 88, status: "elevated" },
@@ -32,7 +50,7 @@ export function VitalBPPage() {
     { time: "04:00 PM", sys: 158, dia: 98, status: "critical" },
   ];
 
-  const statusStyle = {
+  const statusStyle: Record<StatusKey, { color: string; bg: string; label: string }> = {
     normal: { color: "#16A34A", bg: "#DCFCE7", label: "Normal" },
     elevated: { color: "#B45309", bg: "#FEF3C7", label: "Elevated" },
     critical: { color: "#DC2626", bg: "#FEE2E2", label: "High" },
@@ -41,40 +59,40 @@ export function VitalBPPage() {
   return (
     <div style={{ padding: "24px", maxWidth: 900, margin: "0 auto" }}>
 
-      {/* Back + header */}
       <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 24 }}>
         <Link to="/dashboard" style={{
           width: 42,
           height: 42,
           borderRadius: 12,
-          border: "1.5px solid #E2EAF4",
-          background: "white",
+          border: `1.5px solid ${colors.border}`,
+          background: colors.cardBg,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           boxShadow: "0 2px 8px rgba(15,31,61,0.06)",
           textDecoration: "none",
+          transition: "background 0.3s",
         }}>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M12 6L8 10L12 14" stroke="#0F1F3D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M12 6L8 10L12 14" stroke={colors.textPrimary} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
         <div>
-          <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F1F3D", margin: 0, letterSpacing: "-0.01em" }}>Blood Pressure</h1>
-          <p style={{ fontSize: 13, color: "#8BA3C0", margin: 0, fontWeight: 500 }}>mmHg · Today</p>
+          <h1 style={{ fontSize: 22, fontWeight: 800, color: colors.textPrimary, margin: 0, letterSpacing: "-0.01em" }}>Blood Pressure</h1>
+          <p style={{ fontSize: 13, color: colors.textMuted, margin: 0, fontWeight: 500 }}>mmHg · Today</p>
         </div>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16, marginBottom: 16 }}>
 
-        {/* Main reading card */}
         <div style={{
-          background: "white",
+          background: colors.cardBg,
           borderRadius: 24,
           padding: "24px",
           boxShadow: "0 4px 16px rgba(15,31,61,0.08)",
           position: "relative",
           overflow: "hidden",
+          transition: "background 0.3s",
         }}>
           <div style={{ position: "absolute", top: -30, right: -30, width: 140, height: 140, borderRadius: "50%", background: "radial-gradient(circle, rgba(245,158,11,0.10) 0%, transparent 70%)" }} />
 
@@ -89,10 +107,10 @@ export function VitalBPPage() {
             </div>
             <div>
               <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 6 }}>
-                <span style={{ fontSize: 52, fontWeight: 900, color: "#0F1F3D", letterSpacing: "-0.04em", lineHeight: 1 }}>128</span>
+                <span style={{ fontSize: 52, fontWeight: 900, color: colors.textPrimary, letterSpacing: "-0.04em", lineHeight: 1 }}>128</span>
                 <div style={{ display: "flex", flexDirection: "column" }}>
                   <span style={{ fontSize: 14, fontWeight: 700, color: "#F59E0B" }}>SYS mmHg</span>
-                  <div style={{ width: 20, height: 1.5, background: "#B0C4DE", margin: "4px 0" }} />
+                  <div style={{ width: 20, height: 1.5, background: colors.textMuted, margin: "4px 0" }} />
                   <span style={{ fontSize: 14, fontWeight: 700, color: "#1A6BCC" }}>DIA 82</span>
                 </div>
               </div>
@@ -117,9 +135,8 @@ export function VitalBPPage() {
           </div>
         </div>
 
-        {/* BP Classification */}
-        <div style={{ background: "white", borderRadius: 18, padding: "20px", boxShadow: "0 2px 8px rgba(15,31,61,0.06)" }}>
-          <p style={{ fontSize: 14, fontWeight: 700, color: "#0F1F3D", margin: "0 0 14px" }}>BP Classification</p>
+        <div style={{ background: colors.cardBg, borderRadius: 18, padding: "20px", boxShadow: "0 2px 8px rgba(15,31,61,0.06)", transition: "background 0.3s" }}>
+          <p style={{ fontSize: 14, fontWeight: 700, color: colors.textPrimary, margin: "0 0 14px" }}>BP Classification</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {[
               { label: "Normal", range: "< 120/80", color: "#22C55E", fill: 40 },
@@ -130,27 +147,26 @@ export function VitalBPPage() {
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <div style={{ width: 8, height: 8, borderRadius: 2, background: row.color, flexShrink: 0 }} />
                 <div style={{ minWidth: 90 }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: "#0F1F3D" }}>{row.label}</span>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: colors.textPrimary }}>{row.label}</span>
                 </div>
-                <div style={{ flex: 1, height: 6, background: "#F4F7FB", borderRadius: 3, overflow: "hidden" }}>
+                <div style={{ flex: 1, height: 6, background: colors.borderLight, borderRadius: 3, overflow: "hidden" }}>
                   <div style={{ width: `${row.fill}%`, height: "100%", background: row.color, borderRadius: 3, opacity: 0.7 }} />
                 </div>
-                <span style={{ fontSize: 11, color: "#8BA3C0", fontWeight: 500, flexShrink: 0, textAlign: "right", minWidth: 90 }}>{row.range}</span>
+                <span style={{ fontSize: 11, color: colors.textMuted, fontWeight: 500, flexShrink: 0, textAlign: "right", minWidth: 90 }}>{row.range}</span>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Chart */}
-      <div style={{ background: "white", borderRadius: 20, padding: "20px", marginBottom: 16, boxShadow: "0 2px 8px rgba(15,31,61,0.06)" }}>
+      <div style={{ background: colors.cardBg, borderRadius: 20, padding: "20px", marginBottom: 16, boxShadow: "0 2px 8px rgba(15,31,61,0.06)", transition: "background 0.3s" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-          <span style={{ fontSize: 16, fontWeight: 700, color: "#0F1F3D" }}>Today's Trend</span>
+          <span style={{ fontSize: 16, fontWeight: 700, color: colors.textPrimary }}>Today's Trend</span>
           <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
             {[{ label: "Systolic", color: "#F59E0B" }, { label: "Diastolic", color: "#1A6BCC" }].map((l, i) => (
               <div key={i} style={{ display: "flex", gap: 6, alignItems: "center" }}>
                 <div style={{ width: 14, height: 3, borderRadius: 2, background: l.color }} />
-                <span style={{ fontSize: 12, color: "#8BA3C0", fontWeight: 500 }}>{l.label}</span>
+                <span style={{ fontSize: 12, color: colors.textMuted, fontWeight: 500 }}>{l.label}</span>
               </div>
             ))}
           </div>
@@ -172,8 +188,8 @@ export function VitalBPPage() {
             return (
               <g key={i}>
                 <circle cx={p.x} cy={p.sys} r={isCritical ? 5 : 3}
-                  fill={isCritical ? "#EF4444" : "white"} stroke={isCritical ? "#EF4444" : "#F59E0B"} strokeWidth="2" />
-                <circle cx={p.x} cy={p.dia} r={3} fill="white" stroke="#1A6BCC" strokeWidth="2" />
+                  fill={isCritical ? "#EF4444" : colors.cardBg} stroke={isCritical ? "#EF4444" : "#F59E0B"} strokeWidth="2" />
+                <circle cx={p.x} cy={p.dia} r={3} fill={colors.cardBg} stroke="#1A6BCC" strokeWidth="2" />
               </g>
             );
           })}
@@ -181,33 +197,32 @@ export function VitalBPPage() {
         </svg>
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: 6 }}>
           {readings.map((r, i) => (
-            <span key={i} style={{ fontSize: 10, color: "#8BA3C0", fontWeight: 500 }}>{r.time}</span>
+            <span key={i} style={{ fontSize: 10, color: colors.textMuted, fontWeight: 500 }}>{r.time}</span>
           ))}
         </div>
       </div>
 
-      {/* Reading log */}
-      <h2 style={{ fontSize: 12, fontWeight: 700, color: "#8BA3C0", margin: "0 0 10px", letterSpacing: "0.08em", textTransform: "uppercase" }}>TODAY'S LOG</h2>
-      <div style={{ background: "white", borderRadius: 18, overflow: "hidden", boxShadow: "0 2px 8px rgba(15,31,61,0.06)" }}>
+      <h2 style={{ fontSize: 12, fontWeight: 700, color: colors.textMuted, margin: "0 0 10px", letterSpacing: "0.08em", textTransform: "uppercase" }}>TODAY'S LOG</h2>
+      <div style={{ background: colors.cardBg, borderRadius: 18, overflow: "hidden", boxShadow: "0 2px 8px rgba(15,31,61,0.06)", transition: "background 0.3s" }}>
         {log.map((entry, i) => {
           const s = statusStyle[entry.status];
           return (
             <div key={i} style={{
               display: "flex", justifyContent: "space-between", alignItems: "center",
               padding: "14px 18px",
-              borderBottom: i < log.length - 1 ? "1px solid #F4F7FB" : "none",
-              background: entry.status === "critical" ? "#FFFBFB" : "white",
+              borderBottom: i < log.length - 1 ? `1px solid ${colors.borderLight}` : "none",
+              background: entry.status === "critical" ? "rgba(239,68,68,0.06)" : "transparent",
             }}>
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                 <div style={{ width: 8, height: 8, borderRadius: "50%", background: s.color }} />
-                <span style={{ fontSize: 14, color: "#0F1F3D", fontWeight: 600 }}>{entry.time}</span>
+                <span style={{ fontSize: 14, color: colors.textPrimary, fontWeight: 600 }}>{entry.time}</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                 <div>
                   <span style={{ fontSize: 17, fontWeight: 800, color: "#F59E0B" }}>{entry.sys}</span>
-                  <span style={{ fontSize: 14, color: "#B0C4DE", fontWeight: 500, margin: "0 4px" }}>/</span>
+                  <span style={{ fontSize: 14, color: colors.textMuted, fontWeight: 500, margin: "0 4px" }}>/</span>
                   <span style={{ fontSize: 17, fontWeight: 800, color: "#1A6BCC" }}>{entry.dia}</span>
-                  <span style={{ fontSize: 12, color: "#B0C4DE", marginLeft: 4 }}>mmHg</span>
+                  <span style={{ fontSize: 12, color: colors.textMuted, marginLeft: 4 }}>mmHg</span>
                 </div>
                 <div style={{ padding: "4px 10px", borderRadius: 6, background: s.bg }}>
                   <span style={{ fontSize: 12, fontWeight: 700, color: s.color }}>{s.label}</span>

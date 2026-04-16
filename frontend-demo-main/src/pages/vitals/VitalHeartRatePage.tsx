@@ -1,7 +1,15 @@
 import { Link } from "react-router-dom";
+import { useApp } from "../../contexts/AppContext";
+
+interface HRReading {
+  time: string;
+  value: number;
+}
 
 export function VitalHeartRatePage() {
-  const readings = [
+  const { colors } = useApp();
+
+  const readings: HRReading[] = [
     { time: "06:00", value: 68 },
     { time: "08:00", value: 72 },
     { time: "10:00", value: 88 },
@@ -23,33 +31,30 @@ export function VitalHeartRatePage() {
   return (
     <div style={{ padding: "24px", maxWidth: 900, margin: "0 auto" }}>
 
-      {/* Back + header */}
       <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 24 }}>
         <Link to="/dashboard" style={{
-          width: 42, height: 42, borderRadius: 12, border: "1.5px solid #E2EAF4",
-          background: "white", display: "flex", alignItems: "center", justifyContent: "center",
-          boxShadow: "0 2px 8px rgba(15,31,61,0.06)", textDecoration: "none",
+          width: 42, height: 42, borderRadius: 12, border: `1.5px solid ${colors.border}`,
+          background: colors.cardBg, display: "flex", alignItems: "center", justifyContent: "center",
+          boxShadow: "0 2px 8px rgba(15,31,61,0.06)", textDecoration: "none", transition: "background 0.3s",
         }}>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M12 6L8 10L12 14" stroke="#0F1F3D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M12 6L8 10L12 14" stroke={colors.textPrimary} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
         <div>
-          <h1 style={{ fontSize: 22, fontWeight: 800, color: "#0F1F3D", margin: 0 }}>Heart Rate</h1>
-          <p style={{ fontSize: 13, color: "#8BA3C0", margin: 0, fontWeight: 500 }}>BPM · Today</p>
+          <h1 style={{ fontSize: 22, fontWeight: 800, color: colors.textPrimary, margin: 0 }}>Heart Rate</h1>
+          <p style={{ fontSize: 13, color: colors.textMuted, margin: 0, fontWeight: 500 }}>BPM · Today</p>
         </div>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16, marginBottom: 16 }}>
 
-        {/* Main reading */}
         <div style={{
-          background: "white", borderRadius: 24, padding: "24px",
-          boxShadow: "0 4px 16px rgba(15,31,61,0.08)", position: "relative", overflow: "hidden",
+          background: colors.cardBg, borderRadius: 24, padding: "24px",
+          boxShadow: "0 4px 16px rgba(15,31,61,0.08)", position: "relative", overflow: "hidden", transition: "background 0.3s",
         }}>
           <div style={{ position: "absolute", top: -30, right: -30, width: 140, height: 140, borderRadius: "50%", background: "radial-gradient(circle, rgba(239,68,68,0.08) 0%, transparent 70%)" }} />
 
-          {/* ECG strip */}
           <svg width="100%" height="44" viewBox="0 0 340 44" preserveAspectRatio="none" fill="none" style={{ marginBottom: 16 }}>
             <path d="M0 22 H80 L90 5 L100 40 L110 10 L120 35 L130 22 H180 L190 5 L200 40 L210 10 L220 35 L230 22 H340"
               stroke="#EF4444" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -63,7 +68,7 @@ export function VitalHeartRatePage() {
             </div>
             <div>
               <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-                <span style={{ fontSize: 56, fontWeight: 900, color: "#0F1F3D", letterSpacing: "-0.04em", lineHeight: 1 }}>72</span>
+                <span style={{ fontSize: 56, fontWeight: 900, color: colors.textPrimary, letterSpacing: "-0.04em", lineHeight: 1 }}>72</span>
                 <span style={{ fontSize: 20, color: "#EF4444", fontWeight: 700 }}>bpm</span>
               </div>
               <div style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#DCFCE7", borderRadius: 12, padding: "5px 12px", marginTop: 6 }}>
@@ -87,7 +92,6 @@ export function VitalHeartRatePage() {
           </div>
         </div>
 
-        {/* Info panels */}
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div style={{ background: "#FEE2E2", borderRadius: 16, padding: "16px 18px", border: "1px solid #FECACA" }}>
             <p style={{ fontSize: 14, fontWeight: 700, color: "#DC2626", margin: "0 0 6px" }}>Peak Alert – 10:00 AM</p>
@@ -95,22 +99,27 @@ export function VitalHeartRatePage() {
               Heart rate reached 88 bpm, slightly above your personal normal. This may be due to activity or stress.
             </p>
           </div>
-          <div style={{ background: "#EBF3FF", borderRadius: 16, padding: "16px 18px", border: "1px solid #BFDBFE" }}>
-            <p style={{ fontSize: 14, fontWeight: 700, color: "#1A6BCC", margin: "0 0 6px" }}>About Heart Rate</p>
-            <p style={{ fontSize: 13, color: "#4A6080", margin: 0, lineHeight: 1.55 }}>
+          <div style={{ background: colors.navActiveBg, borderRadius: 16, padding: "16px 18px", border: `1px solid ${colors.border}` }}>
+            <p style={{ fontSize: 14, fontWeight: 700, color: colors.accentBlue, margin: "0 0 6px" }}>About Heart Rate</p>
+            <p style={{ fontSize: 13, color: colors.textSecondary, margin: 0, lineHeight: 1.55 }}>
               Normal resting heart rate is 60–100 bpm. Values above 100 (tachycardia) or below 60 (bradycardia) should be monitored.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Chart */}
-      <div style={{ background: "white", borderRadius: 20, padding: "20px", boxShadow: "0 2px 8px rgba(15,31,61,0.06)" }}>
+      <div style={{ background: colors.cardBg, borderRadius: 20, padding: "20px", boxShadow: "0 2px 8px rgba(15,31,61,0.06)", transition: "background 0.3s" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <span style={{ fontSize: 16, fontWeight: 700, color: "#0F1F3D" }}>Today's Readings</span>
+          <span style={{ fontSize: 16, fontWeight: 700, color: colors.textPrimary }}>Today's Readings</span>
           <div style={{ display: "flex", gap: 6 }}>
             {["D", "W", "M"].map((p, i) => (
-              <div key={i} style={{ width: 32, height: 28, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", background: i === 0 ? "#FEE2E2" : "#F4F7FB", border: `1px solid ${i === 0 ? "#FECACA" : "#E2EAF4"}`, fontSize: 12, fontWeight: 700, color: i === 0 ? "#EF4444" : "#8BA3C0", cursor: "pointer" }}>
+              <div key={i} style={{
+                width: 32, height: 28, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center",
+                background: i === 0 ? "#FEE2E2" : colors.borderLight,
+                border: `1px solid ${i === 0 ? "#FECACA" : colors.border}`,
+                fontSize: 12, fontWeight: 700,
+                color: i === 0 ? "#EF4444" : colors.textMuted, cursor: "pointer",
+              }}>
                 {p}
               </div>
             ))}
@@ -128,13 +137,13 @@ export function VitalHeartRatePage() {
           <path d={pathD} stroke="#EF4444" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           {pts.map((p, i) => (
             <circle key={i} cx={p.x} cy={p.y} r={i === 2 ? 5 : i === pts.length - 1 ? 5 : 3}
-              fill={i === 2 ? "#F59E0B" : i === pts.length - 1 ? "#EF4444" : "white"}
+              fill={i === 2 ? "#F59E0B" : i === pts.length - 1 ? "#EF4444" : colors.cardBg}
               stroke={i === 2 ? "#F59E0B" : "#EF4444"} strokeWidth="2" />
           ))}
         </svg>
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8 }}>
           {readings.map((r, i) => (
-            <span key={i} style={{ fontSize: 10, color: "#8BA3C0", fontWeight: 500 }}>{r.time}</span>
+            <span key={i} style={{ fontSize: 10, color: colors.textMuted, fontWeight: 500 }}>{r.time}</span>
           ))}
         </div>
       </div>

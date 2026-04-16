@@ -12,6 +12,8 @@ import { VitalBPPage } from "./pages/vitals/VitalBPPage";
 import { VitalHeartRatePage } from "./pages/vitals/VitalHeartRatePage";
 import { VitalOxygenPage } from "./pages/vitals/VitalOxygenPage";
 import { VitalGlucosePage } from "./pages/vitals/VitalGlucosePage";
+import { LoadingSpinner } from "./components/ui/LoadingSpinner";
+import { useApp } from "./contexts/AppContext";
 
 function AppPages() {
   return (
@@ -32,7 +34,13 @@ function AppPages() {
   );
 }
 
-export default function App() {
+function AppInner() {
+  const { isLoading } = useApp();
+
+  if (isLoading) {
+    return <LoadingSpinner fullscreen />;
+  }
+
   return (
     <BrowserRouter>
       <Routes>
@@ -43,4 +51,8 @@ export default function App() {
       </Routes>
     </BrowserRouter>
   );
+}
+
+export default function App() {
+  return <AppInner />;
 }

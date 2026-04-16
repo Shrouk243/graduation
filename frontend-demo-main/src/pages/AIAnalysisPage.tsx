@@ -1,5 +1,11 @@
+import React from "react";
+import { useApp } from "../contexts/AppContext";
+import type { AnalysisCard } from "../types";
+
 export function AIAnalysisPage() {
-  const analysisCards = [
+  const { colors } = useApp();
+
+  const analysisCards: AnalysisCard[] = [
     {
       title: "Cardiovascular Risk",
       level: "Moderate",
@@ -51,7 +57,6 @@ export function AIAnalysisPage() {
   return (
     <div style={{ padding: "24px", maxWidth: 1100, margin: "0 auto" }}>
 
-      {/* Header */}
       <div style={{
         background: "linear-gradient(160deg, #0F2A5C 0%, #1A6BCC 100%)",
         borderRadius: 24,
@@ -84,12 +89,10 @@ export function AIAnalysisPage() {
         </div>
       </div>
 
-      {/* Overall score + recommendation row */}
       <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 16, marginBottom: 24 }}>
 
-        {/* Score card */}
         <div style={{
-          background: "white",
+          background: colors.cardBg,
           borderRadius: 20,
           padding: "24px",
           boxShadow: "0 4px 16px rgba(15,31,61,0.08)",
@@ -97,10 +100,11 @@ export function AIAnalysisPage() {
           gap: 20,
           alignItems: "center",
           flexWrap: "wrap",
+          transition: "background 0.3s ease",
         }}>
           <div style={{ position: "relative", width: 96, height: 96, flexShrink: 0 }}>
             <svg width="96" height="96" viewBox="0 0 88 88">
-              <circle cx="44" cy="44" r="38" fill="none" stroke="#F4F7FB" strokeWidth="10" />
+              <circle cx="44" cy="44" r="38" fill="none" stroke={colors.borderLight} strokeWidth="10" />
               <circle cx="44" cy="44" r="38" fill="none" stroke="#1A6BCC" strokeWidth="10"
                 strokeDasharray={`${0.78 * 2 * Math.PI * 38} ${2 * Math.PI * 38}`}
                 strokeDashoffset={2 * Math.PI * 38 * 0.25}
@@ -108,13 +112,13 @@ export function AIAnalysisPage() {
                 transform="rotate(-90 44 44)" />
             </svg>
             <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-              <span style={{ fontSize: 24, fontWeight: 800, color: "#0F1F3D" }}>78</span>
-              <span style={{ fontSize: 11, color: "#8BA3C0", fontWeight: 500 }}>/100</span>
+              <span style={{ fontSize: 24, fontWeight: 800, color: colors.textPrimary }}>78</span>
+              <span style={{ fontSize: 11, color: colors.textMuted, fontWeight: 500 }}>/100</span>
             </div>
           </div>
           <div style={{ flex: 1, minWidth: 200 }}>
-            <h2 style={{ fontSize: 20, fontWeight: 800, color: "#0F1F3D", margin: "0 0 8px" }}>Health Score: Good</h2>
-            <p style={{ fontSize: 14, color: "#4A6080", margin: "0 0 14px", lineHeight: 1.55 }}>
+            <h2 style={{ fontSize: 20, fontWeight: 800, color: colors.textPrimary, margin: "0 0 8px" }}>Health Score: Good</h2>
+            <p style={{ fontSize: 14, color: colors.textSecondary, margin: "0 0 14px", lineHeight: 1.55 }}>
               Your overall health is trending positively. Blood pressure needs attention.
             </p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -124,7 +128,6 @@ export function AIAnalysisPage() {
           </div>
         </div>
 
-        {/* Top recommendation */}
         <div style={{
           background: "linear-gradient(135deg, #0F2A5C 0%, #1A6BCC 100%)",
           borderRadius: 20,
@@ -141,16 +144,16 @@ export function AIAnalysisPage() {
         </div>
       </div>
 
-      {/* Analysis cards */}
-      <h2 style={{ fontSize: 14, fontWeight: 700, color: "#8BA3C0", margin: "0 0 14px", letterSpacing: "0.05em", textTransform: "uppercase" }}>Detailed Analysis</h2>
+      <h2 style={{ fontSize: 14, fontWeight: 700, color: colors.textMuted, margin: "0 0 14px", letterSpacing: "0.05em", textTransform: "uppercase" }}>Detailed Analysis</h2>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 14, marginBottom: 24 }}>
         {analysisCards.map((card, i) => (
           <div key={i} style={{
-            background: "white",
+            background: colors.cardBg,
             borderRadius: 18,
             padding: "20px",
             boxShadow: "0 2px 8px rgba(15,31,61,0.06)",
+            transition: "background 0.3s ease",
           }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 14 }}>
               <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
@@ -158,7 +161,7 @@ export function AIAnalysisPage() {
                   {card.icon}
                 </div>
                 <div>
-                  <p style={{ fontSize: 15, fontWeight: 700, color: "#0F1F3D", margin: 0 }}>{card.title}</p>
+                  <p style={{ fontSize: 15, fontWeight: 700, color: colors.textPrimary, margin: 0 }}>{card.title}</p>
                   <div style={{ display: "inline-block", padding: "2px 8px", borderRadius: 6, background: card.levelBg, marginTop: 4 }}>
                     <span style={{ fontSize: 11, fontWeight: 700, color: card.levelColor }}>{card.level}</span>
                   </div>
@@ -167,7 +170,7 @@ export function AIAnalysisPage() {
               <span style={{ fontSize: 26, fontWeight: 800, color: card.levelColor }}>{card.pct}%</span>
             </div>
 
-            <div style={{ height: 6, background: "#F4F7FB", borderRadius: 3, marginBottom: 14, overflow: "hidden" }}>
+            <div style={{ height: 6, background: colors.borderLight, borderRadius: 3, marginBottom: 14, overflow: "hidden" }}>
               <div style={{ width: `${card.pct}%`, height: "100%", background: card.pctColor, borderRadius: 3 }} />
             </div>
 
@@ -175,7 +178,7 @@ export function AIAnalysisPage() {
               {card.insights.map((insight, ii) => (
                 <div key={ii} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
                   <div style={{ width: 6, height: 6, borderRadius: "50%", background: card.pctColor, marginTop: 5, flexShrink: 0 }} />
-                  <span style={{ fontSize: 13, color: "#4A6080", fontWeight: 500, lineHeight: 1.55 }}>{insight}</span>
+                  <span style={{ fontSize: 13, color: colors.textSecondary, fontWeight: 500, lineHeight: 1.55 }}>{insight}</span>
                 </div>
               ))}
             </div>
@@ -183,7 +186,7 @@ export function AIAnalysisPage() {
         ))}
       </div>
 
-      <p style={{ fontSize: 13, color: "#8BA3C0", lineHeight: 1.6, textAlign: "center", padding: "0 24px" }}>
+      <p style={{ fontSize: 13, color: colors.textMuted, lineHeight: 1.6, textAlign: "center", padding: "0 24px" }}>
         HealthSync AI provides supportive insights, not medical diagnosis. Always consult your doctor.
       </p>
     </div>

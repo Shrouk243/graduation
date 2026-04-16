@@ -1,21 +1,28 @@
+import { useApp } from "../contexts/AppContext";
+import type { VitalReading } from "../types";
+
+type StatusKey = VitalReading["status"];
+
+const readings: VitalReading[] = [
+  { date: "Today", time: "08:30 AM", bp: "128/82", hr: "72", spo2: "98%", glucose: "96", status: "normal" },
+  { date: "Today", time: "12:15 PM", bp: "135/88", hr: "78", spo2: "97%", glucose: "112", status: "elevated" },
+  { date: "Today", time: "03:45 PM", bp: "158/98", hr: "88", spo2: "96%", glucose: "104", status: "critical" },
+  { date: "Yesterday", time: "08:20 AM", bp: "126/80", hr: "70", spo2: "98%", glucose: "94", status: "normal" },
+  { date: "Yesterday", time: "08:50 PM", bp: "132/85", hr: "74", spo2: "97%", glucose: "108", status: "elevated" },
+  { date: "Apr 11", time: "09:00 AM", bp: "124/79", hr: "68", spo2: "99%", glucose: "91", status: "normal" },
+  { date: "Apr 11", time: "07:30 PM", bp: "130/83", hr: "76", spo2: "97%", glucose: "105", status: "elevated" },
+];
+
+const statusColors: Record<StatusKey, { color: string; bg: string; label: string }> = {
+  normal: { color: "#16A34A", bg: "#DCFCE7", label: "Normal" },
+  elevated: { color: "#B45309", bg: "#FEF3C7", label: "Elevated" },
+  critical: { color: "#DC2626", bg: "#FEE2E2", label: "High" },
+};
+
 export function HistoryPage() {
-  const readings = [
-    { date: "Today", time: "08:30 AM", bp: "128/82", hr: "72", spo2: "98%", glucose: "96", status: "normal" },
-    { date: "Today", time: "12:15 PM", bp: "135/88", hr: "78", spo2: "97%", glucose: "112", status: "elevated" },
-    { date: "Today", time: "03:45 PM", bp: "158/98", hr: "88", spo2: "96%", glucose: "104", status: "critical" },
-    { date: "Yesterday", time: "08:20 AM", bp: "126/80", hr: "70", spo2: "98%", glucose: "94", status: "normal" },
-    { date: "Yesterday", time: "08:50 PM", bp: "132/85", hr: "74", spo2: "97%", glucose: "108", status: "elevated" },
-    { date: "Apr 11", time: "09:00 AM", bp: "124/79", hr: "68", spo2: "99%", glucose: "91", status: "normal" },
-    { date: "Apr 11", time: "07:30 PM", bp: "130/83", hr: "76", spo2: "97%", glucose: "105", status: "elevated" },
-  ];
+  const { colors } = useApp();
 
-  const statusColors: Record<string, { color: string; bg: string; label: string }> = {
-    normal: { color: "#16A34A", bg: "#DCFCE7", label: "Normal" },
-    elevated: { color: "#B45309", bg: "#FEF3C7", label: "Elevated" },
-    critical: { color: "#DC2626", bg: "#FEE2E2", label: "High" },
-  };
-
-  const grouped = readings.reduce((acc: Record<string, typeof readings>, r) => {
+  const grouped = readings.reduce<Record<string, VitalReading[]>>((acc, r) => {
     (acc[r.date] = acc[r.date] || []).push(r);
     return acc;
   }, {});
@@ -23,32 +30,30 @@ export function HistoryPage() {
   return (
     <div style={{ padding: "24px", maxWidth: 1200, margin: "0 auto" }}>
 
-      {/* Header */}
       <div style={{ marginBottom: 24 }}>
-        <h1 style={{ fontSize: 28, fontWeight: 800, color: "#0F1F3D", margin: "0 0 4px", letterSpacing: "-0.03em" }}>Health History</h1>
-        <p style={{ fontSize: 14, color: "#8BA3C0", margin: 0, fontWeight: 500 }}>All your recorded readings</p>
+        <h1 style={{ fontSize: 28, fontWeight: 800, color: colors.textPrimary, margin: "0 0 4px", letterSpacing: "-0.03em" }}>Health History</h1>
+        <p style={{ fontSize: 14, color: colors.textMuted, margin: 0, fontWeight: 500 }}>All your recorded readings</p>
       </div>
 
-      {/* Filter row */}
       <div style={{ display: "flex", gap: 8, marginBottom: 24, flexWrap: "wrap" }}>
         {["7 Days", "30 Days", "3 Months", "All"].map((t, i) => (
           <div key={i} style={{
             padding: "8px 18px",
             borderRadius: 20,
-            background: i === 0 ? "#1A6BCC" : "white",
-            border: `1px solid ${i === 0 ? "#1A6BCC" : "#E2EAF4"}`,
+            background: i === 0 ? "#1A6BCC" : colors.cardBg,
+            border: `1px solid ${i === 0 ? "#1A6BCC" : colors.border}`,
             fontSize: 13,
             fontWeight: 600,
-            color: i === 0 ? "white" : "#4A6080",
+            color: i === 0 ? "white" : colors.textSecondary,
             cursor: "pointer",
             boxShadow: i !== 0 ? "0 1px 4px rgba(15,31,61,0.04)" : "none",
+            transition: "background 0.3s",
           }}>
             {t}
           </div>
         ))}
       </div>
 
-      {/* Summary strip */}
       <div style={{
         display: "grid",
         gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))",
@@ -62,29 +67,30 @@ export function HistoryPage() {
           { label: "Avg Glucose", value: "101 mg/dL", color: "#3B82F6", bg: "#DBEAFE" },
         ].map((stat, i) => (
           <div key={i} style={{
-            background: "white",
+            background: colors.cardBg,
             borderRadius: 16,
             padding: "16px",
             textAlign: "center",
             boxShadow: "0 2px 8px rgba(15,31,61,0.06)",
             border: `1px solid ${stat.bg}`,
+            transition: "background 0.3s",
           }}>
             <p style={{ fontSize: 20, fontWeight: 800, color: stat.color, margin: "0 0 4px" }}>{stat.value}</p>
-            <p style={{ fontSize: 12, color: "#8BA3C0", margin: 0, fontWeight: 500 }}>{stat.label}</p>
+            <p style={{ fontSize: 12, color: colors.textMuted, margin: 0, fontWeight: 500 }}>{stat.label}</p>
           </div>
         ))}
       </div>
 
-      {/* BP Trend chart */}
       <div style={{
-        background: "white",
+        background: colors.cardBg,
         borderRadius: 20,
         padding: "20px",
         marginBottom: 24,
         boxShadow: "0 2px 8px rgba(15,31,61,0.06)",
+        transition: "background 0.3s",
       }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <h2 style={{ fontSize: 16, fontWeight: 700, color: "#0F1F3D", margin: 0 }}>Blood Pressure Trend</h2>
+          <h2 style={{ fontSize: 16, fontWeight: 700, color: colors.textPrimary, margin: 0 }}>Blood Pressure Trend</h2>
           <div style={{ display: "flex", gap: 14 }}>
             {[
               { label: "Systolic", color: "#1A6BCC" },
@@ -92,7 +98,7 @@ export function HistoryPage() {
             ].map((l, i) => (
               <div key={i} style={{ display: "flex", gap: 5, alignItems: "center" }}>
                 <div style={{ width: 12, height: 3, borderRadius: 2, background: l.color }} />
-                <span style={{ fontSize: 12, color: "#8BA3C0", fontWeight: 500 }}>{l.label}</span>
+                <span style={{ fontSize: 12, color: colors.textMuted, fontWeight: 500 }}>{l.label}</span>
               </div>
             ))}
           </div>
@@ -105,57 +111,57 @@ export function HistoryPage() {
         </svg>
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8 }}>
           {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(d => (
-            <span key={d} style={{ fontSize: 11, color: "#8BA3C0", fontWeight: 500 }}>{d}</span>
+            <span key={d} style={{ fontSize: 11, color: colors.textMuted, fontWeight: 500 }}>{d}</span>
           ))}
         </div>
       </div>
 
-      {/* Reading log */}
-      <h2 style={{ fontSize: 15, fontWeight: 700, color: "#8BA3C0", margin: "0 0 14px", letterSpacing: "0.04em", textTransform: "uppercase" }}>Readings Log</h2>
+      <h2 style={{ fontSize: 15, fontWeight: 700, color: colors.textMuted, margin: "0 0 14px", letterSpacing: "0.04em", textTransform: "uppercase" }}>Readings Log</h2>
 
       {Object.entries(grouped).map(([date, dayReadings]) => (
         <div key={date} style={{ marginBottom: 20 }}>
-          <p style={{ fontSize: 14, fontWeight: 700, color: "#0F1F3D", margin: "0 0 10px" }}>{date}</p>
+          <p style={{ fontSize: 14, fontWeight: 700, color: colors.textPrimary, margin: "0 0 10px" }}>{date}</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {dayReadings.map((r, i) => {
               const s = statusColors[r.status];
               return (
                 <div key={i} style={{
-                  background: "white",
+                  background: colors.cardBg,
                   borderRadius: 14,
                   padding: "14px 18px",
                   boxShadow: "0 1px 4px rgba(15,31,61,0.06)",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
-                  border: `1px solid ${r.status === "critical" ? "#FECACA" : "#E2EAF4"}`,
+                  border: `1px solid ${r.status === "critical" ? "#FECACA" : colors.border}`,
                   gap: 16,
+                  transition: "background 0.3s",
                 }}>
                   <div style={{ minWidth: 80 }}>
-                    <div style={{ fontSize: 12, color: "#8BA3C0", fontWeight: 500, marginBottom: 4 }}>{r.time}</div>
+                    <div style={{ fontSize: 12, color: colors.textMuted, fontWeight: 500, marginBottom: 4 }}>{r.time}</div>
                     <div style={{ display: "inline-flex", alignItems: "center", padding: "3px 8px", borderRadius: 6, background: s.bg }}>
                       <span style={{ fontSize: 12, fontWeight: 700, color: s.color }}>{s.label}</span>
                     </div>
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "6px 20px", flex: 1 }}>
                     <div>
-                      <span style={{ fontSize: 11, color: "#8BA3C0", fontWeight: 500, display: "block" }}>BP</span>
-                      <span style={{ fontSize: 15, fontWeight: 700, color: "#0F1F3D" }}>{r.bp}</span>
-                      <span style={{ fontSize: 10, color: "#8BA3C0" }}> mmHg</span>
+                      <span style={{ fontSize: 11, color: colors.textMuted, fontWeight: 500, display: "block" }}>BP</span>
+                      <span style={{ fontSize: 15, fontWeight: 700, color: colors.textPrimary }}>{r.bp}</span>
+                      <span style={{ fontSize: 10, color: colors.textMuted }}> mmHg</span>
                     </div>
                     <div>
-                      <span style={{ fontSize: 11, color: "#8BA3C0", fontWeight: 500, display: "block" }}>HR</span>
-                      <span style={{ fontSize: 15, fontWeight: 700, color: "#0F1F3D" }}>{r.hr}</span>
-                      <span style={{ fontSize: 10, color: "#8BA3C0" }}> bpm</span>
+                      <span style={{ fontSize: 11, color: colors.textMuted, fontWeight: 500, display: "block" }}>HR</span>
+                      <span style={{ fontSize: 15, fontWeight: 700, color: colors.textPrimary }}>{r.hr}</span>
+                      <span style={{ fontSize: 10, color: colors.textMuted }}> bpm</span>
                     </div>
                     <div>
-                      <span style={{ fontSize: 11, color: "#8BA3C0", fontWeight: 500, display: "block" }}>SpO₂</span>
-                      <span style={{ fontSize: 15, fontWeight: 700, color: "#0F1F3D" }}>{r.spo2}</span>
+                      <span style={{ fontSize: 11, color: colors.textMuted, fontWeight: 500, display: "block" }}>SpO₂</span>
+                      <span style={{ fontSize: 15, fontWeight: 700, color: colors.textPrimary }}>{r.spo2}</span>
                     </div>
                     <div>
-                      <span style={{ fontSize: 11, color: "#8BA3C0", fontWeight: 500, display: "block" }}>Glucose</span>
-                      <span style={{ fontSize: 15, fontWeight: 700, color: "#0F1F3D" }}>{r.glucose}</span>
-                      <span style={{ fontSize: 10, color: "#8BA3C0" }}> mg/dL</span>
+                      <span style={{ fontSize: 11, color: colors.textMuted, fontWeight: 500, display: "block" }}>Glucose</span>
+                      <span style={{ fontSize: 15, fontWeight: 700, color: colors.textPrimary }}>{r.glucose}</span>
+                      <span style={{ fontSize: 10, color: colors.textMuted }}> mg/dL</span>
                     </div>
                   </div>
                 </div>

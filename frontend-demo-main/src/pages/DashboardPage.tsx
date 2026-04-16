@@ -1,44 +1,52 @@
 import { Link } from "react-router-dom";
+import { useApp } from "../contexts/AppContext";
+import type { VitalCardData } from "../types";
 
-function VitalCard({ label, value, unit, trend, trendDir, status, statusColor, statusBg, accentColor, spark, linkTo }: {
-  label: string; value: string; unit: string; trend: string; trendDir: "up" | "down" | "flat";
-  status: string; statusColor: string; statusBg: string; accentColor: string;
-  spark: { x: number; y: number }[];
-  linkTo: string;
-}) {
+interface VitalCardProps extends VitalCardData {}
+
+function VitalCard({ label, value, unit, trend, trendDir, status, statusColor, statusBg, accentColor, spark, linkTo }: VitalCardProps) {
+  const { colors } = useApp();
   const pts = spark.map(p => `${p.x},${p.y}`).join(" ");
   const fillPts = `${spark[0].x},52 ${pts} ${spark[spark.length - 1].x},52`;
 
-  const trendArrow = trendDir === "up"
-    ? <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 9V3M3 6L6 3L9 6" stroke={statusColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-    : trendDir === "down"
-      ? <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 3V9M3 6L6 9L9 6" stroke={statusColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      : <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6H9" stroke={statusColor} strokeWidth="1.8" strokeLinecap="round" /></svg>;
+  const trendArrow =
+    trendDir === "up"
+      ? <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 9V3M3 6L6 3L9 6" stroke={statusColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      : trendDir === "down"
+        ? <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 3V9M3 6L6 9L9 6" stroke={statusColor} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        : <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6H9" stroke={statusColor} strokeWidth="1.8" strokeLinecap="round" /></svg>;
 
   return (
     <Link to={linkTo} style={{ textDecoration: "none" }}>
-      <div style={{
-        background: "white",
-        borderRadius: 20,
-        padding: "16px",
-        boxShadow: "0 2px 12px rgba(15,31,61,0.06)",
-        display: "flex",
-        flexDirection: "column",
-        gap: 10,
-        position: "relative",
-        overflow: "hidden",
-        cursor: "pointer",
-        border: "1px solid transparent",
-        transition: "box-shadow 0.15s, border-color 0.15s",
-        height: "100%",
-      }}
-        onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = "0 4px 20px rgba(15,31,61,0.12)"; (e.currentTarget as HTMLDivElement).style.borderColor = accentColor + "40"; }}
-        onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = "0 2px 12px rgba(15,31,61,0.06)"; (e.currentTarget as HTMLDivElement).style.borderColor = "transparent"; }}
+      <div
+        style={{
+          background: colors.cardBg,
+          borderRadius: 20,
+          padding: "16px",
+          boxShadow: "0 2px 12px rgba(15,31,61,0.06)",
+          display: "flex",
+          flexDirection: "column",
+          gap: 10,
+          position: "relative",
+          overflow: "hidden",
+          cursor: "pointer",
+          border: "1px solid transparent",
+          transition: "box-shadow 0.15s, border-color 0.15s, background 0.3s",
+          height: "100%",
+        }}
+        onMouseEnter={e => {
+          (e.currentTarget as HTMLDivElement).style.boxShadow = "0 4px 20px rgba(15,31,61,0.12)";
+          (e.currentTarget as HTMLDivElement).style.borderColor = accentColor + "40";
+        }}
+        onMouseLeave={e => {
+          (e.currentTarget as HTMLDivElement).style.boxShadow = "0 2px 12px rgba(15,31,61,0.06)";
+          (e.currentTarget as HTMLDivElement).style.borderColor = "transparent";
+        }}
       >
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: accentColor, borderRadius: "20px 20px 0 0" }} />
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-          <p style={{ fontSize: 12, fontWeight: 600, color: "#8BA3C0", margin: 0, letterSpacing: "0.03em" }}>{label}</p>
+          <p style={{ fontSize: 12, fontWeight: 600, color: colors.textMuted, margin: 0, letterSpacing: "0.03em" }}>{label}</p>
           <div style={{ display: "flex", alignItems: "center", gap: 3, padding: "3px 7px", borderRadius: 6, background: statusBg }}>
             {trendArrow}
             <span style={{ fontSize: 10, fontWeight: 700, color: statusColor }}>{status}</span>
@@ -58,47 +66,125 @@ function VitalCard({ label, value, unit, trend, trendDir, status, statusColor, s
         </svg>
 
         <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
-          <span style={{ fontSize: 26, fontWeight: 800, color: "#0F1F3D", letterSpacing: "-0.04em", lineHeight: 1 }}>{value}</span>
-          <span style={{ fontSize: 12, color: "#8BA3C0", fontWeight: 500 }}>{unit}</span>
+          <span style={{ fontSize: 26, fontWeight: 800, color: colors.textPrimary, letterSpacing: "-0.04em", lineHeight: 1 }}>{value}</span>
+          <span style={{ fontSize: 12, color: colors.textMuted, fontWeight: 500 }}>{unit}</span>
         </div>
 
-        <span style={{ fontSize: 11, color: "#B0C4DE", fontWeight: 500 }}>{trend}</span>
+        <span style={{ fontSize: 11, color: colors.textMuted, fontWeight: 500 }}>{trend}</span>
       </div>
     </Link>
   );
 }
 
+function ThemeToggleIcon() {
+  const { theme, toggleTheme, colors } = useApp();
+  const isDark = theme === "dark";
+
+  return (
+    <button
+      onClick={toggleTheme}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      style={{
+        position: "relative",
+        width: 42,
+        height: 42,
+        borderRadius: 12,
+        background: colors.cardBg,
+        border: `1px solid ${colors.border}`,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        cursor: "pointer",
+        color: colors.textPrimary,
+        boxShadow: "0 2px 8px rgba(15,31,61,0.08)",
+        transition: "background 0.2s, border-color 0.2s",
+      }}
+    >
+      {isDark ? (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="5" stroke="currentColor" strokeWidth="2" />
+          <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+            stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      ) : (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )}
+    </button>
+  );
+}
+
+const vitalCards: Omit<VitalCardProps, "colors">[] = [
+  {
+    label: "Heart Rate",
+    value: "72",
+    unit: "bpm",
+    trend: "vs. 74 yesterday",
+    trendDir: "down",
+    status: "Normal",
+    statusColor: "#16A34A",
+    statusBg: "#DCFCE7",
+    accentColor: "#EF4444",
+    spark: [{ x: 0, y: 28 }, { x: 20, y: 22 }, { x: 40, y: 30 }, { x: 60, y: 18 }, { x: 80, y: 26 }, { x: 100, y: 16 }, { x: 120, y: 20 }],
+    linkTo: "/vitals/heart-rate",
+  },
+  {
+    label: "SpO₂",
+    value: "98",
+    unit: "%",
+    trend: "stable all day",
+    trendDir: "flat",
+    status: "Excellent",
+    statusColor: "#0DC9B1",
+    statusBg: "#E6FAF8",
+    accentColor: "#0DC9B1",
+    spark: [{ x: 0, y: 22 }, { x: 20, y: 20 }, { x: 40, y: 18 }, { x: 60, y: 22 }, { x: 80, y: 16 }, { x: 100, y: 18 }, { x: 120, y: 16 }],
+    linkTo: "/vitals/oxygen",
+  },
+  {
+    label: "Blood Pressure",
+    value: "128/82",
+    unit: "mmHg",
+    trend: "slightly elevated",
+    trendDir: "up",
+    status: "Watch",
+    statusColor: "#B45309",
+    statusBg: "#FEF3C7",
+    accentColor: "#F59E0B",
+    spark: [{ x: 0, y: 26 }, { x: 20, y: 28 }, { x: 40, y: 22 }, { x: 60, y: 30 }, { x: 80, y: 18 }, { x: 100, y: 28 }, { x: 120, y: 24 }],
+    linkTo: "/vitals/bp",
+  },
+  {
+    label: "Blood Glucose",
+    value: "96",
+    unit: "mg/dL",
+    trend: "within target",
+    trendDir: "flat",
+    status: "Normal",
+    statusColor: "#16A34A",
+    statusBg: "#DCFCE7",
+    accentColor: "#3B82F6",
+    spark: [{ x: 0, y: 28 }, { x: 20, y: 24 }, { x: 40, y: 26 }, { x: 60, y: 20 }, { x: 80, y: 24 }, { x: 100, y: 22 }, { x: 120, y: 24 }],
+    linkTo: "/vitals/glucose",
+  },
+];
+
 export function DashboardPage() {
+  const { colors } = useApp();
+
   return (
     <div style={{ padding: "24px", maxWidth: 1200, margin: "0 auto" }}>
 
-      {/* Header */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 24 }}>
         <div>
-          <p style={{ margin: 0, fontSize: 13, color: "#8BA3C0", fontWeight: 500 }}>Sunday, April 13</p>
-          <h1 style={{ margin: "4px 0 0", fontSize: 28, fontWeight: 800, color: "#0F1F3D", letterSpacing: "-0.03em" }}>
+          <p style={{ margin: 0, fontSize: 13, color: colors.textMuted, fontWeight: 500 }}>Sunday, April 13</p>
+          <h1 style={{ margin: "4px 0 0", fontSize: 28, fontWeight: 800, color: colors.textPrimary, letterSpacing: "-0.03em" }}>
             Morning, Ahmad
           </h1>
         </div>
         <div style={{ display: "flex", gap: 10 }}>
-          <Link to="/alerts" style={{
-            position: "relative",
-            width: 42,
-            height: 42,
-            borderRadius: 12,
-            background: "white",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            boxShadow: "0 2px 8px rgba(15,31,61,0.08)",
-            textDecoration: "none",
-          }}>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M10 2C7.24 2 5 4.24 5 7V12L3.5 14H16.5L15 12V7C15 4.24 12.76 2 10 2Z" stroke="#0F1F3D" strokeWidth="1.6" />
-              <path d="M8.5 15.5C8.5 16.33 9.17 17 10 17C10.83 17 11.5 16.33 11.5 15.5" stroke="#0F1F3D" strokeWidth="1.6" />
-            </svg>
-            <div style={{ position: "absolute", top: 8, right: 8, width: 8, height: 8, borderRadius: "50%", background: "#EF4444", border: "1.5px solid #F2F6FC" }} />
-          </Link>
+          <ThemeToggleIcon />
           <Link to="/profile" style={{
             width: 42,
             height: 42,
@@ -117,9 +203,7 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {/* Health status banner + AI insight — 2-col on lg */}
       <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 16, marginBottom: 24 }}>
-        {/* Status banner */}
         <div style={{
           background: "#0F2A5C",
           borderRadius: 20,
@@ -153,22 +237,22 @@ export function DashboardPage() {
           </div>
         </div>
 
-        {/* AI insight */}
         <div style={{
-          background: "white",
+          background: colors.cardBg,
           borderRadius: 20,
           padding: "18px 20px",
           display: "flex",
           gap: 14,
           alignItems: "flex-start",
-          border: "1.5px solid #E4EBF5",
+          border: `1.5px solid ${colors.border}`,
           boxShadow: "0 2px 8px rgba(15,31,61,0.04)",
+          transition: "background 0.3s ease",
         }}>
           <div style={{
             width: 42,
             height: 42,
             borderRadius: 12,
-            background: "#EBF3FF",
+            background: colors.navActiveBg,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -180,23 +264,22 @@ export function DashboardPage() {
           </div>
           <div style={{ flex: 1 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4 }}>
-              <span style={{ fontSize: 14, fontWeight: 700, color: "#0F1F3D" }}>AI Insight</span>
-              <span style={{ fontSize: 11, color: "#B0C4DE", fontWeight: 500 }}>just now</span>
+              <span style={{ fontSize: 14, fontWeight: 700, color: colors.textPrimary }}>AI Insight</span>
+              <span style={{ fontSize: 11, color: colors.textMuted, fontWeight: 500 }}>just now</span>
             </div>
-            <p style={{ fontSize: 14, color: "#4A6080", margin: "0 0 10px", lineHeight: 1.55 }}>
+            <p style={{ fontSize: 14, color: colors.textSecondary, margin: "0 0 10px", lineHeight: 1.55 }}>
               BP trending up this week. Try reducing sodium and taking a short walk after meals.
             </p>
-            <Link to="/ai-analysis" style={{ fontSize: 13, color: "#1A6BCC", fontWeight: 700, textDecoration: "none" }}>
+            <Link to="/ai-analysis" style={{ fontSize: 13, color: colors.accentBlue, fontWeight: 700, textDecoration: "none" }}>
               View full analysis →
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Vitals grid */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-        <h2 style={{ fontSize: 17, fontWeight: 700, color: "#0F1F3D", margin: 0, letterSpacing: "-0.01em" }}>Vital Signs</h2>
-        <span style={{ fontSize: 12, color: "#8BA3C0", fontWeight: 500 }}>Updated 2m ago</span>
+        <h2 style={{ fontSize: 17, fontWeight: 700, color: colors.textPrimary, margin: 0, letterSpacing: "-0.01em" }}>Vital Signs</h2>
+        <span style={{ fontSize: 12, color: colors.textMuted, fontWeight: 500 }}>Updated 2m ago</span>
       </div>
 
       <div style={{
@@ -205,62 +288,12 @@ export function DashboardPage() {
         gap: 14,
         marginBottom: 24,
       }}>
-        <VitalCard
-          label="Heart Rate"
-          value="72"
-          unit="bpm"
-          trend="vs. 74 yesterday"
-          trendDir="down"
-          status="Normal"
-          statusColor="#16A34A"
-          statusBg="#DCFCE7"
-          accentColor="#EF4444"
-          spark={[{ x: 0, y: 28 }, { x: 20, y: 22 }, { x: 40, y: 30 }, { x: 60, y: 18 }, { x: 80, y: 26 }, { x: 100, y: 16 }, { x: 120, y: 20 }]}
-          linkTo="/vitals/heart-rate"
-        />
-        <VitalCard
-          label="SpO₂"
-          value="98"
-          unit="%"
-          trend="stable all day"
-          trendDir="flat"
-          status="Excellent"
-          statusColor="#0DC9B1"
-          statusBg="#E6FAF8"
-          accentColor="#0DC9B1"
-          spark={[{ x: 0, y: 22 }, { x: 20, y: 20 }, { x: 40, y: 18 }, { x: 60, y: 22 }, { x: 80, y: 16 }, { x: 100, y: 18 }, { x: 120, y: 16 }]}
-          linkTo="/vitals/oxygen"
-        />
-        <VitalCard
-          label="Blood Pressure"
-          value="128/82"
-          unit="mmHg"
-          trend="slightly elevated"
-          trendDir="up"
-          status="Watch"
-          statusColor="#B45309"
-          statusBg="#FEF3C7"
-          accentColor="#F59E0B"
-          spark={[{ x: 0, y: 26 }, { x: 20, y: 28 }, { x: 40, y: 22 }, { x: 60, y: 30 }, { x: 80, y: 18 }, { x: 100, y: 28 }, { x: 120, y: 24 }]}
-          linkTo="/vitals/bp"
-        />
-        <VitalCard
-          label="Blood Glucose"
-          value="96"
-          unit="mg/dL"
-          trend="within target"
-          trendDir="flat"
-          status="Normal"
-          statusColor="#16A34A"
-          statusBg="#DCFCE7"
-          accentColor="#3B82F6"
-          spark={[{ x: 0, y: 28 }, { x: 20, y: 24 }, { x: 40, y: 26 }, { x: 60, y: 20 }, { x: 80, y: 24 }, { x: 100, y: 22 }, { x: 120, y: 24 }]}
-          linkTo="/vitals/glucose"
-        />
+        {vitalCards.map((card) => (
+          <VitalCard key={card.label} {...card} />
+        ))}
       </div>
 
-      {/* Quick actions */}
-      <h2 style={{ fontSize: 17, fontWeight: 700, color: "#0F1F3D", margin: "0 0 14px", letterSpacing: "-0.01em" }}>Quick Actions</h2>
+      <h2 style={{ fontSize: 17, fontWeight: 700, color: colors.textPrimary, margin: "0 0 14px", letterSpacing: "-0.01em" }}>Quick Actions</h2>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
         {[
           { label: "Log Reading", color: "#1A6BCC", bg: "#EBF3FF", path: "/vitals/bp" },
